@@ -1,11 +1,13 @@
-// The SQL on FHIR walkthrough, in Matchbook's dark look. Each view's colour arrives as `--c` from
-// the global .v-0 … .v-3 classes. The traced item is a neutral inversion (light on dark turned
-// dark on light), never a hue, so it can't read as a party or a view.
+// The SQL on FHIR walkthrough, in Matchbook's dark look: five stages side by side, like the big
+// picture above it, so one record can be followed from FHIR to the old table without scrolling.
+// Each view's colour arrives as `--c` from the global .v-0 … .v-3 classes. The traced item is a
+// neutral inversion (light on dark turned dark on light), never a hue, so it can't read as a
+// party or a view.
 
 :host {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
   font-size: 14px;
 }
 
@@ -38,9 +40,9 @@ pre {
   background: transparent;
   border: 1px solid var(--mb-line);
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 10px 14px;
   display: grid;
-  gap: 6px;
+  gap: 4px;
   &:hover {
     border-color: var(--mb-faint);
   }
@@ -66,56 +68,14 @@ pre {
   }
 }
 
-// Stages ----------------------------------------------------------------------------------------
+// Record picker and legend ----------------------------------------------------------------------
 
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-  &.sql {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
-
-.stage {
-  min-width: 0;
-  background: var(--mb-panel);
-  border: 1px solid var(--mb-line);
-  border-radius: 10px;
-}
-
-.sh {
+.bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: baseline;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--mb-line);
-  .no {
-    font: 600 12px var(--mb-mono);
-    color: var(--mb-bg);
-    background: var(--mb-text);
-    border-radius: 4px;
-    padding: 1px 6px;
-  }
-  .ttl {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .hint {
-    color: var(--mb-muted);
-    font-size: 12.5px;
-    margin-left: auto;
-  }
-}
-
-.sb {
-  padding: 12px 14px 14px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .chips {
@@ -164,26 +124,82 @@ pre {
   }
 }
 
-.skipnote {
+// The five stages -------------------------------------------------------------------------------
+
+ol.stages {
+  list-style: none;
   margin: 0;
-  font-size: 13px;
-  color: var(--mb-warn);
-  border-left: 3px solid var(--mb-warn);
-  padding: 2px 0 2px 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr)
+    minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  background: var(--mb-panel);
+  border: 1px solid var(--mb-line);
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  &.spec {
+    border-color: color-mix(in srgb, var(--mb-lime) 55%, var(--mb-line));
+  }
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .sub {
+    margin: -4px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--mb-muted);
+  }
+  // The arrow to the next stage.
+  & + .stage::before {
+    content: '→';
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mb-faint);
+    font-size: 15px;
+  }
+}
+
+.no {
+  font: 600 12px var(--mb-mono);
+  color: var(--mb-bg);
+  background: var(--mb-text);
+  border-radius: 4px;
+  padding: 1px 6px;
 }
 
 // JSON -------------------------------------------------------------------------------------------
 
 .json {
-  font: 12.5px/1.62 var(--mb-mono);
-  overflow-x: auto;
+  font: 11.5px/1.6 var(--mb-mono);
 }
 
 .jl {
+  // A wrapped line hangs under its own indent.
+  --d: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--mb-faint);
   border-radius: 3px;
+  padding-left: calc(var(--d) * 1em + 1em);
+  text-indent: -1em;
   &.live .jk {
     color: var(--mb-muted);
   }
@@ -195,9 +211,9 @@ pre {
 .jv {
   border-radius: 2px;
   padding: 0 1px;
+  cursor: pointer;
   &.out {
     color: var(--mb-text);
-    cursor: pointer;
     box-shadow: 0 2px 0 var(--c1);
     &.two {
       box-shadow:
@@ -207,72 +223,56 @@ pre {
   }
   &.rdonly {
     color: var(--mb-muted);
-    cursor: pointer;
     border-bottom: 2px dotted var(--c1);
   }
-  // Left-behind values can be traced too: the trace says they never reach SQL.
-  cursor: pointer;
 }
 
 // ViewDefinition ---------------------------------------------------------------------------------
 
+.vds {
+  display: grid;
+  gap: 10px;
+}
+
 .vd {
-  border: 1px solid var(--mb-line);
-  border-top: 3px solid var(--c);
-  border-radius: 6px;
-  background: var(--mb-bg);
-}
-
-.vh {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  align-items: baseline;
-  padding: 8px 10px;
-  background: var(--mb-panel-2);
-  border-bottom: 1px solid var(--mb-line);
+  font: 11.5px/1.6 var(--mb-mono);
+  border-left: 3px solid var(--c);
+  padding-left: 8px;
   .vn {
-    font: 600 13.5px var(--mb-mono);
-  }
-  .io {
+    font-weight: 600;
     font-size: 12.5px;
-    color: var(--mb-muted);
-    margin-left: auto;
+    margin-bottom: 2px;
   }
 }
 
-.vb {
-  padding: 8px 10px 10px;
-  font: 12.5px/1.62 var(--mb-mono);
-}
-
-.vl {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--mb-faint);
-  .cp {
-    color: var(--mb-text);
-  }
-}
-
+.vl,
 .vcol,
 .vwhere {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  cursor: pointer;
-  border-radius: 3px;
   color: var(--mb-faint);
-  text-indent: -2.4em;
-  padding-left: 2.4em;
-  .cn {
-    color: var(--mb-text);
-    font-weight: 600;
-    text-decoration: underline 2px var(--c);
-    text-underline-offset: 3px;
-  }
+  border-radius: 3px;
   .cp {
     color: var(--mb-muted);
   }
+}
+
+.vl .cp {
+  color: var(--mb-text);
+}
+
+// A column or where line: indented under its keyword; a wrapped path hangs under the name.
+.in {
+  cursor: pointer;
+  padding-left: 2.2em;
+  text-indent: -1.2em;
+}
+
+.vcol .cn {
+  color: var(--mb-text);
+  font-weight: 600;
+  text-decoration: underline 2px var(--c);
+  text-underline-offset: 3px;
 }
 
 .seg {
@@ -282,13 +282,14 @@ pre {
   overflow: hidden;
   vertical-align: middle;
   background: var(--mb-switch-track);
+  text-indent: 0;
   button {
-    font: 12px var(--mb-mono);
+    font: 11px var(--mb-mono);
     cursor: pointer;
     border: 0;
     background: transparent;
     color: var(--mb-muted);
-    padding: 2px 8px;
+    padding: 1px 6px;
     &[aria-pressed='true'] {
       background: var(--mb-lime);
       color: var(--mb-bg);
@@ -297,97 +298,102 @@ pre {
   }
 }
 
-.aside {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--mb-muted);
-  padding: 8px 10px;
-  border-top: 1px dashed var(--mb-line);
-  code {
-    color: var(--mb-text);
-    font-size: 12px;
-  }
+// Rows, read down: one small table per row, column name beside its value -------------------------
+
+.blocks {
+  display: grid;
+  gap: 12px;
 }
 
-// Result grids: shaded header, cell borders, NULL shown as NULL ----------------------------------
+.blk {
+  display: grid;
+  gap: 6px;
+}
 
-.tname {
-  font: 600 13.5px var(--mb-mono);
+.tn {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  align-items: baseline;
-  margin-bottom: 6px;
-  .dot {
-    margin-right: 0;
-  }
-  .io {
-    font: 400 12.5px Inter, system-ui, sans-serif;
-    color: var(--mb-muted);
+  justify-content: space-between;
+  gap: 0 8px;
+  font: 600 12px var(--mb-mono);
+  .count {
+    font-weight: 400;
+    color: var(--mb-faint);
+    white-space: nowrap;
   }
 }
 
-.tblwrap {
-  overflow-x: auto;
-}
-
+table.kv,
 table.grid {
+  width: 100%;
   border-collapse: collapse;
-  font: 12px/1.45 var(--mb-mono);
+  font: 11px/1.4 var(--mb-mono);
   font-variant-numeric: tabular-nums;
   th,
   td {
     text-align: left;
-    padding: 5px 10px;
-    white-space: nowrap;
+    padding: 3px 5px;
     border: 1px solid var(--mb-line);
-  }
-  th {
-    font-weight: 600;
-    vertical-align: bottom;
-    background: var(--mb-panel-3);
-    border-bottom: 2px solid var(--c, var(--mb-faint));
-    cursor: pointer;
-    small {
-      display: block;
-      font-weight: 400;
-      color: var(--mb-muted);
-      font-size: 11px;
-    }
+    vertical-align: top;
   }
   td {
     background: var(--mb-bg);
-    &[data-t] {
-      cursor: pointer;
-    }
+    overflow-wrap: anywhere;
     &.null {
       color: var(--mb-faint);
       font-style: italic;
     }
   }
-  tr.other td {
-    color: var(--mb-faint);
+}
+
+// Names take a fixed share, so values always keep room; a long name breaks after an underscore.
+table.kv {
+  table-layout: fixed;
+  border-top: 2px solid var(--c, var(--mb-faint));
+  th {
+    width: 48%;
+    font-weight: 600;
+    color: var(--mb-muted);
+    background: var(--mb-panel-3);
+    cursor: pointer;
+    small {
+      display: block;
+      font-weight: 400;
+      font-size: 10.5px;
+      color: var(--mb-faint);
+    }
+  }
+  td {
     cursor: pointer;
   }
 }
 
-.xw {
-  display: grid;
-  gap: 6px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--mb-line);
-  .tname.plain {
-    color: var(--mb-muted);
-  }
+table.grid th {
+  font-weight: 600;
+  background: var(--mb-panel-3);
 }
 
-pre.sqlp {
+.none {
   margin: 0;
-  font: 12px/1.6 var(--mb-mono);
-  white-space: pre;
-  overflow-x: auto;
+  font: italic 11.5px var(--mb-mono);
+  color: var(--mb-faint);
+}
+
+// Mapping SQL -----------------------------------------------------------------------------------
+
+.sqlp {
+  font: 11px/1.55 var(--mb-mono);
   color: var(--mb-muted);
+  border-left: 3px solid var(--c);
+  padding-left: 8px;
+  // Each line keeps its indent; a wrapped line hangs two characters further in.
+  .sl {
+    --i: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-left: calc((var(--i) + 2) * 1ch);
+    text-indent: -2ch;
+  }
   .kw {
     color: var(--mb-faint);
   }
@@ -398,13 +404,43 @@ pre.sqlp {
   }
 }
 
-.note {
+.xw {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--mb-line);
+  .xnote {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--mb-muted);
+  }
+}
+
+// What to notice ---------------------------------------------------------------------------------
+
+ul.notes {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.note {
   font-size: 13px;
+  line-height: 1.5;
   color: var(--mb-muted);
-  max-width: 70ch;
+  padding-left: 12px;
+  border-left: 3px solid var(--mb-line);
+  max-width: 90ch;
   &.warn {
     color: var(--mb-warn);
+    border-left-color: var(--mb-warn);
+  }
+  code {
+    font-size: 12px;
   }
 }
 
@@ -424,10 +460,9 @@ pre.sqlp {
 // What's traced: last, so it wins. Inversion plus an outline, not colour alone.
 .hot,
 .jv.hot,
-table.grid th.hot,
-table.grid td.hot,
-table.grid tr.other td.hot,
-pre.sqlp .lc.hot {
+table.kv th.hot,
+table.kv td.hot,
+.sqlp .lc.hot {
   background: var(--mb-text);
   color: var(--mb-bg);
   outline: 1px solid var(--mb-text);
@@ -489,6 +524,15 @@ pre.sqlp .lc.hot {
   .lab + .chain {
     flex-basis: auto;
   }
+  .aside {
+    flex-basis: 100%;
+    font: 13px/1.5 Inter, system-ui, sans-serif;
+    color: var(--mb-muted);
+    code {
+      color: var(--mb-text);
+      font-size: 12px;
+    }
+  }
   .dim,
   .to {
     color: var(--mb-muted);
@@ -499,23 +543,45 @@ pre.sqlp .lc.hot {
   }
 }
 
-// Narrow screens: one column. Tables scroll sideways inside their stage.
+// Narrower desktops: the five columns stay, a little tighter.
+@media (max-width: 1100px) {
+  ol.stages {
+    gap: 18px;
+  }
+  .stage {
+    padding: 10px 8px;
+    & + .stage::before {
+      left: -15px;
+    }
+  }
+  .json,
+  .vd,
+  table.kv {
+    font-size: 11px;
+  }
+  .sqlp {
+    font-size: 10.5px;
+  }
+}
+
+// Tablets and phones: one column, arrows pointing down.
 @media (max-width: 900px) {
-  .pair,
-  .pair.sql,
-  .tabs {
+  .tabs,
+  ol.stages {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sh .hint {
-    margin-left: 0;
-    width: 100%;
+  ol.stages {
+    gap: 26px;
+  }
+  .stage + .stage::before {
+    content: '↓';
+    left: 50%;
+    top: -22px;
+    transform: translateX(-50%);
   }
 }
 
 @media (max-width: 520px) {
-  .sb {
-    padding: 10px;
-  }
   .trace {
     font-size: 11.5px;
     padding: 8px 10px;
