@@ -357,3 +357,11 @@ tr.group th {
     }
   }
 }
+
+// "See it work →": the way into a guide's interactive guide. Lime like the page's other links, so
+// it doesn't read as secondary to the official page.
+.links a.see,
+.links a + a.see {
+  color: var(--mb-lime);
+  font-weight: 600;
+}

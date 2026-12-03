@@ -55,8 +55,8 @@ describe('knowledge base', () => {
     const findings = validateKb(kb, reg).filter((f) => f.level === 'error');
     assert.deepEqual(findings, []);
   });
-  it('classifies all 277 US and universal guides', () => {
-    assert.equal(kb.catalog.length, 277);
+  it('classifies all 276 US and universal guides', () => {
+    assert.equal(kb.catalog.length, 276);
   });
 });
 

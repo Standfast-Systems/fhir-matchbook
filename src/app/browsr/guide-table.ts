@@ -1,31 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { paginate, type ScopedGuide, type SortKey } from '../../core/browsr/scope';
-import { PARTIES, type Domain, type Family, type Party } from '../../core/browsr/types';
+import { PARTIES, type Domain, type Family } from '../../core/browsr/types';
 import type { PatternsByGuide } from '../../core/mappr/types';
+import { isR4Release, monthYear, PARTY_NAME, partyText, releaseStatus } from './guide-format';
+import { INTERACTIVE_GUIDES } from './interactive-guides';
 
 const PAGE_SIZE = 12;
-const STATUS: Record<string, { text: string; tone: 'good' | 'ok' | 'warn' | 'plain' }> = {
-  normative: { text: 'Normative', tone: 'good' },
-  'normative+trial-use': { text: 'Normative + trial use', tone: 'good' },
-  'trial-use': { text: 'Trial use', tone: 'ok' },
-  informative: { text: 'Informative', tone: 'plain' },
-  release: { text: 'Release', tone: 'ok' },
-  update: { text: 'Update', tone: 'ok' },
-  corrected: { text: 'Corrected', tone: 'ok' },
-  ballot: { text: 'Ballot', tone: 'warn' },
-  draft: { text: 'Draft', tone: 'warn' },
-  preview: { text: 'Preview', tone: 'warn' },
-  'qa-preview': { text: 'Preview', tone: 'warn' },
-  unlisted: { text: 'Unlisted', tone: 'warn' },
-};
-const PARTY_NAME: Record<Party, string> = {
-  patient: 'Patient',
-  provider: 'Provider',
-  payer: 'Payer',
-};
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 @Component({
   selector: 'app-guide-table',
   imports: [RouterLink],
@@ -165,6 +146,10 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
               <td class="date">{{ month(g.release.date) }}</td>
               <td class="links">
                 <a [href]="g.release.url" target="_blank" rel="noopener">Official page ↗</a>
+                <!-- A guide with an interactive guide of its own: watch it work. -->
+                @if (interactive[g.id]; as ig) {
+                  <a class="see" [routerLink]="ig.path">{{ ig.label }} →</a>
+                }
               </td>
             </tr>
           }
@@ -248,26 +233,21 @@ export class GuideTable {
     return out;
   });
 
+  protected readonly interactive = INTERACTIVE_GUIDES;
+
   protected status(g: ScopedGuide) {
-    const s = g.release.status;
-    return s === null
-      ? { text: 'Published', tone: 'ok' }
-      : (STATUS[s] ?? { text: s, tone: 'plain' });
+    return releaseStatus(g.release);
   }
 
   protected isR4(g: ScopedGuide): boolean {
-    return g.release.fhir.some((f) => f === 'R4' || f === 'R4B');
+    return isR4Release(g.release);
   }
 
   protected partyText(g: ScopedGuide): string {
-    if (!g.parties.length) return 'Other';
-    if (g.parties.length === 3) return 'Everyone';
-    return g.parties.map((p) => PARTY_NAME[p]).join(' + ');
+    return partyText(g.parties);
   }
 
   protected month(date?: string): string {
-    const m = /^(\d{4})-(\d{2})/.exec(date ?? '');
-    // Publishers without a version list publish no date; say so rather than leave a dash.
-    return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : 'date not published';
+    return monthYear(date);
   }
 }

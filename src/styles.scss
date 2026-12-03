@@ -32,6 +32,14 @@
   --mb-r-all: #d4d4d8; // all three: light gray when selected, dark gray (its dim wash) when not
   --mb-r-none: #a1a1aa; // Other: guides no party builds to
 
+  // SQL on FHIR walkthrough: one colour per view. Chosen clear of the party, overlap, lime, warn,
+  // info and domain colours (each hue at least 20° from them), and checked with the dataviz
+  // palette validator on --mb-bg: lightness band, chroma, CVD and normal-vision separation, 3:1.
+  --mb-v0: #d773d0; // patients: orchid
+  --mb-v1: #7b741d; // patient_addresses: olive
+  --mb-v2: #5449d0; // blood_pressures: indigo
+  --mb-v3: #bf2a82; // diagnoses: raspberry
+
   // Clinical-domain tags in the table.
   --mb-domain: #5eead4;
 
@@ -67,6 +75,19 @@
 }
 .c-none {
   --c: var(--mb-r-none);
+}
+
+.v-0 {
+  --c: var(--mb-v0);
+}
+.v-1 {
+  --c: var(--mb-v1);
+}
+.v-2 {
+  --c: var(--mb-v2);
+}
+.v-3 {
+  --c: var(--mb-v3);
 }
 
 html,

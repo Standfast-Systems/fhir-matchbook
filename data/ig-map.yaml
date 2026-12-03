@@ -1402,21 +1402,16 @@ guides:
     parties: [Provider, Payer]
     registry_category: "EHR Access"
     fhir: [4.0.1]
-  - npm: org.sql-on-fhir.ig
-    name: "SQL on FHIR"
-    realm: uv
-    group: cap-bulk
-    parties: [Provider, Payer]
-    registry_category: "Infrastructure"
-    fhir: [5.0.0]
-    verify: "possible predecessor of hl7.fhir.uv.sql-on-fhir"
   - npm: hl7.fhir.uv.sql-on-fhir
     name: "SQL on FHIR"
+    # Published as org.sql-on-fhir.ig (sql-on-fhir.org/ig) through v2.0.0; renamed at v3, when
+    # the canonical moved to hl7.org.
+    formerly: [org.sql-on-fhir.ig]
     realm: uv
     group: cap-bulk
     parties: [Provider, Payer]
     registry_category: "Infrastructure"
-    fhir: [6.0.0]
+    fhir: [5.0.0, 6.0.0]
   - npm: ihe.iti.acdc
     name: "IHE Assessment Curation and Data Collection (ACDC)"
     realm: uv

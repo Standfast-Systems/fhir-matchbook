@@ -35,6 +35,13 @@ const PAGES: Page[] = [
     name: 'FHIR Browsr',
     description: BROWSR,
   },
+  {
+    path: 'browsr/guides/sql-on-fhir',
+    title: 'SQL on FHIR — FHIR Browsr',
+    name: 'SQL on FHIR — FHIR Browsr',
+    description:
+      "Watch a FHIR resource become rows and columns, then land in a database that wasn't built for FHIR.",
+  },
   { path: 'mappr', title: 'FHIR Mappr', name: 'FHIR Mappr', description: MAPPR },
   {
     path: 'mappr/lookup',

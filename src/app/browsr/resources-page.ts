@@ -167,6 +167,8 @@ export class ResourcesPage {
     };
   });
   protected readonly example = EXAMPLE;
+  /** Resources the SQL on FHIR guide turns into tables: their cards link to it, on that resource. */
+  protected readonly tableDemo: ReadonlySet<string> = new Set(['Patient', 'Observation', 'Condition']);
   /** Whatever card is on screen; the switches and buttons below act on it. */
   private readonly shown = computed(() => this.current() ?? EXAMPLE);
 

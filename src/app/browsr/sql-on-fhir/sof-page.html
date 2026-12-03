@@ -1,0 +1,201 @@
+<article class="sof">
+  <a class="back top" href="browsr/guides" (click)="back($event)">← Back to Implementation Guides</a>
+
+  <header>
+    <h1>SQL on FHIR</h1>
+
+    <!-- The guide's facts: the same ones its row in the table shows. -->
+    @if (guide(); as g) {
+      <div class="facts">
+        <p class="blurb">{{ g.blurb }}</p>
+        <dl>
+          <div>
+            <dt>Who builds to it</dt>
+            <dd>{{ parties(g.parties) }}</dd>
+          </div>
+          @if (release(); as r) {
+            <div>
+              <dt>Maturity</dt>
+              <dd>
+                <span class="label">{{ r.label }}</span>
+                <span class="status" [class]="status(r).tone">{{ status(r).text }}</span>
+                @if (!isR4(r)) {
+                  <span class="status warn">{{ r.fhir.join('/') }}</span>
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Published</dt>
+              <dd>{{ month(r.date) }}</dd>
+            </div>
+            <div>
+              <dt><span class="visually-hidden">Links</span></dt>
+              <dd><a [href]="r.url" target="_blank" rel="noopener">Official page ↗</a></dd>
+            </div>
+          }
+        </dl>
+        @if (ballot(); as b) {
+          <p class="ballot">
+            Next release: <a [href]="b.url" target="_blank" rel="noopener">{{ b.label }} ↗</a>
+            <span class="v3">v3, in ballot</span>
+          </p>
+        }
+      </div>
+    } @else if (!loadError()) {
+      <p class="facts loading">Loading the guide's details…</p>
+    }
+
+    <p class="why">
+      This guide's published release is built on FHIR R5, so the default R4 list leaves it out.
+      Switch FHIR to R5 at the top of Implementation Guides to see it in the table.
+    </p>
+
+    <p class="intro">
+      FHIR data is nested. Analysts need tables. SQL on FHIR is the standard for the step in between:
+      a recipe, called a ViewDefinition, that says which fields become which columns. Watch it
+      happen below.
+    </p>
+  </header>
+
+  <section aria-labelledby="sof-picture">
+    <h2 id="sof-picture">SQL on FHIR in one picture</h2>
+    <app-sof-big-picture [v3Tag]="v3Tag()" />
+  </section>
+
+  <section aria-labelledby="sof-walk">
+    <h2 id="sof-walk">Watch one record go through</h2>
+    <app-sof-walkthrough [v3Tag]="v3Tag()" />
+    <p class="invented">
+      The patients, the clinic and the old database here are invented. Nothing you do here leaves
+      your browser.
+    </p>
+  </section>
+
+  <section aria-labelledby="sof-jobs">
+    <h2 id="sof-jobs">Two jobs, two tools</h2>
+    <div class="rules">
+      <div>
+        <h3>What the ViewDefinition does</h3>
+        <ul>
+          <li>Picks values out of nested JSON with FHIRPath and names them as columns.</li>
+          <li>Unnests repeating elements. <code>forEach</code> turns one resource into several rows.</li>
+          <li>Pivots within a resource. Two blood pressure components become two columns.</li>
+          <li>Filters whole resources with <code>where</code>.</li>
+          <li>
+            Emits join keys: <code>getResourceKey()</code> and <code>getReferenceKey()</code> give you
+            the FHIR ids to join on later.
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it leaves to SQL</h3>
+        <ul>
+          <li>Joins. A view never sees a second resource, so Patient and Condition meet in SQL.</li>
+          <li>
+            Your keys. The view knows <code>pat-1</code>. It does not know <code>PT_NO 100417</code>.
+            That takes a crosswalk table you own.
+          </li>
+          <li>
+            Code translation. <code>female</code> to <code>F</code>, SNOMED to ICD-10. In v3 a
+            ValueSet or ConceptMap can be exposed as a table and joined.
+            @if (v3Tag()) {
+              <span class="v3">v3, in ballot</span>
+            }
+          </li>
+          <li>
+            Formats and limits: <code>CHAR(8)</code> dates, a 40-character description, a time zone
+            with no column.
+          </li>
+          <li>Aggregation, sorting, deduplication, and deciding what to do with rows that do not fit.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prose">The spec only runs in one direction, from FHIR to rows.</p>
+  </section>
+
+  <section aria-labelledby="sof-vocab">
+    <h2 id="sof-vocab">The whole vocabulary</h2>
+    <p class="prose">
+      A ViewDefinition has seven structural keywords, and v3 adds an eighth. The examples above use
+      five of them.
+    </p>
+    <div class="tblwrap">
+      <table class="kw">
+        <thead>
+          <tr>
+            <th scope="col">Keyword</th>
+            <th scope="col">What it does</th>
+            <th scope="col">Row effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>column</td>
+            <td>A name and a FHIRPath <code>path</code>. Must return one primitive value unless <code>collection: true</code>.</td>
+            <td>None. Adds a column.</td>
+          </tr>
+          <tr>
+            <td>select</td>
+            <td>Groups columns. Sibling selects are combined as every pairing of their rows.</td>
+            <td>Multiplies. This is how the patient id repeats beside each address.</td>
+          </tr>
+          <tr>
+            <td>forEach</td>
+            <td>Moves the focus to each item of a repeating element.</td>
+            <td>One row per item. No items, no rows.</td>
+          </tr>
+          <tr>
+            <td>forEachOrNull</td>
+            <td>Same, but keeps the resource when the list is empty.</td>
+            <td>One row per item, or one row of nulls.</td>
+          </tr>
+          <tr>
+            <td>
+              repeat
+              @if (v3Tag()) {
+                <span class="v3">v3, in ballot</span>
+              }
+            </td>
+            <td>New in v3. Follows a path recursively to any depth, such as nested questionnaire items.</td>
+            <td>One row per node found at any level.</td>
+          </tr>
+          <tr>
+            <td>unionAll</td>
+            <td>Stacks the rows of several branches that produce the same columns.</td>
+            <td>Adds. Patient phones plus contact phones in one list.</td>
+          </tr>
+          <tr>
+            <td>where</td>
+            <td>FHIRPath conditions on the whole resource. All must be true.</td>
+            <td>Keeps or drops every row of that resource.</td>
+          </tr>
+          <tr>
+            <td>constant</td>
+            <td>A named value used in paths as <code>%name</code>.</td>
+            <td>None.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">
+      v3 also adds <code>%rowIndex</code>, the position of the current item inside a
+      <code>forEach</code>, and limits each select to one of <code>forEach</code>,
+      <code>forEachOrNull</code> or <code>repeat</code>.
+      @if (v3Tag()) {
+        <span class="v3">v3, in ballot</span>
+      }
+    </p>
+  </section>
+
+  <section aria-labelledby="sof-next" class="next">
+    <h2 id="sof-next">Everything else is the spec</h2>
+    <p class="prose">
+      The next step is the specification itself:
+      <a href="https://sql-on-fhir.org/ig/2.0.0/StructureDefinition-ViewDefinition.html" target="_blank" rel="noopener"
+        >ViewDefinition in SQL on FHIR v2.0.0 ↗</a
+      >
+    </p>
+  </section>
+
+  <a class="back" href="browsr/guides" (click)="back($event)">← Back to Implementation Guides</a>
+</article>

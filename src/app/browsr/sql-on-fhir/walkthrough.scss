@@ -1,0 +1,523 @@
+// The SQL on FHIR walkthrough, in Matchbook's dark look. Each view's colour arrives as `--c` from
+// the global .v-0 … .v-3 classes. The traced item is a neutral inversion (light on dark turned
+// dark on light), never a hue, so it can't read as a party or a view.
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 14px;
+}
+
+code,
+pre {
+  font-family: var(--mb-mono);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--c, var(--mb-faint));
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+
+// Tabs ------------------------------------------------------------------------------------------
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tab {
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--mb-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  &:hover {
+    border-color: var(--mb-faint);
+  }
+  &[aria-pressed='true'] {
+    background: var(--mb-panel);
+    border-color: var(--mb-lime);
+    box-shadow: inset 0 3px 0 var(--mb-lime);
+  }
+  .rt {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .flow {
+    font: 12px/1.5 var(--mb-mono);
+    color: var(--mb-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    align-items: center;
+  }
+  .arrow {
+    color: var(--mb-faint);
+  }
+}
+
+// Stages ----------------------------------------------------------------------------------------
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  &.sql {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.stage {
+  min-width: 0;
+  background: var(--mb-panel);
+  border: 1px solid var(--mb-line);
+  border-radius: 10px;
+}
+
+.sh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--mb-line);
+  .no {
+    font: 600 12px var(--mb-mono);
+    color: var(--mb-bg);
+    background: var(--mb-text);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  .ttl {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .hint {
+    color: var(--mb-muted);
+    font-size: 12.5px;
+    margin-left: auto;
+  }
+}
+
+.sb {
+  padding: 12px 14px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font: 12px var(--mb-mono);
+  cursor: pointer;
+  color: var(--mb-muted);
+  background: var(--mb-panel-2);
+  border: 1px solid var(--mb-line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  &:hover {
+    border-color: var(--mb-faint);
+  }
+  &[aria-pressed='true'] {
+    background: var(--mb-lime);
+    color: var(--mb-bg);
+    border-color: var(--mb-lime);
+    font-weight: 600;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12.5px;
+  color: var(--mb-muted);
+  .k {
+    font-family: var(--mb-mono);
+  }
+  .solid {
+    color: var(--mb-text);
+    border-bottom: 2px solid var(--mb-muted);
+  }
+  .dotted {
+    border-bottom: 2px dotted var(--mb-muted);
+  }
+  .faded {
+    color: var(--mb-faint);
+  }
+}
+
+.skipnote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mb-warn);
+  border-left: 3px solid var(--mb-warn);
+  padding: 2px 0 2px 10px;
+}
+
+// JSON -------------------------------------------------------------------------------------------
+
+.json {
+  font: 12.5px/1.62 var(--mb-mono);
+  overflow-x: auto;
+}
+
+.jl {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--mb-faint);
+  border-radius: 3px;
+  &.live .jk {
+    color: var(--mb-muted);
+  }
+  &.ctx {
+    background: var(--mb-panel-3);
+  }
+}
+
+.jv {
+  border-radius: 2px;
+  padding: 0 1px;
+  &.out {
+    color: var(--mb-text);
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--c1);
+    &.two {
+      box-shadow:
+        0 2px 0 var(--c1),
+        0 4px 0 var(--c2);
+    }
+  }
+  &.rdonly {
+    color: var(--mb-muted);
+    cursor: pointer;
+    border-bottom: 2px dotted var(--c1);
+  }
+  // Left-behind values can be traced too: the trace says they never reach SQL.
+  cursor: pointer;
+}
+
+// ViewDefinition ---------------------------------------------------------------------------------
+
+.vd {
+  border: 1px solid var(--mb-line);
+  border-top: 3px solid var(--c);
+  border-radius: 6px;
+  background: var(--mb-bg);
+}
+
+.vh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 8px 10px;
+  background: var(--mb-panel-2);
+  border-bottom: 1px solid var(--mb-line);
+  .vn {
+    font: 600 13.5px var(--mb-mono);
+  }
+  .io {
+    font-size: 12.5px;
+    color: var(--mb-muted);
+    margin-left: auto;
+  }
+}
+
+.vb {
+  padding: 8px 10px 10px;
+  font: 12.5px/1.62 var(--mb-mono);
+}
+
+.vl {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--mb-faint);
+  .cp {
+    color: var(--mb-text);
+  }
+}
+
+.vcol,
+.vwhere {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  border-radius: 3px;
+  color: var(--mb-faint);
+  text-indent: -2.4em;
+  padding-left: 2.4em;
+  .cn {
+    color: var(--mb-text);
+    font-weight: 600;
+    text-decoration: underline 2px var(--c);
+    text-underline-offset: 3px;
+  }
+  .cp {
+    color: var(--mb-muted);
+  }
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--mb-switch-edge);
+  border-radius: 6px;
+  overflow: hidden;
+  vertical-align: middle;
+  background: var(--mb-switch-track);
+  button {
+    font: 12px var(--mb-mono);
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--mb-muted);
+    padding: 2px 8px;
+    &[aria-pressed='true'] {
+      background: var(--mb-lime);
+      color: var(--mb-bg);
+      font-weight: 600;
+    }
+  }
+}
+
+.aside {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mb-muted);
+  padding: 8px 10px;
+  border-top: 1px dashed var(--mb-line);
+  code {
+    color: var(--mb-text);
+    font-size: 12px;
+  }
+}
+
+// Result grids: shaded header, cell borders, NULL shown as NULL ----------------------------------
+
+.tname {
+  font: 600 13.5px var(--mb-mono);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin-bottom: 6px;
+  .dot {
+    margin-right: 0;
+  }
+  .io {
+    font: 400 12.5px Inter, system-ui, sans-serif;
+    color: var(--mb-muted);
+  }
+}
+
+.tblwrap {
+  overflow-x: auto;
+}
+
+table.grid {
+  border-collapse: collapse;
+  font: 12px/1.45 var(--mb-mono);
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    text-align: left;
+    padding: 5px 10px;
+    white-space: nowrap;
+    border: 1px solid var(--mb-line);
+  }
+  th {
+    font-weight: 600;
+    vertical-align: bottom;
+    background: var(--mb-panel-3);
+    border-bottom: 2px solid var(--c, var(--mb-faint));
+    cursor: pointer;
+    small {
+      display: block;
+      font-weight: 400;
+      color: var(--mb-muted);
+      font-size: 11px;
+    }
+  }
+  td {
+    background: var(--mb-bg);
+    &[data-t] {
+      cursor: pointer;
+    }
+    &.null {
+      color: var(--mb-faint);
+      font-style: italic;
+    }
+  }
+  tr.other td {
+    color: var(--mb-faint);
+    cursor: pointer;
+  }
+}
+
+.xw {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--mb-line);
+  .tname.plain {
+    color: var(--mb-muted);
+  }
+}
+
+pre.sqlp {
+  margin: 0;
+  font: 12px/1.6 var(--mb-mono);
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--mb-muted);
+  .kw {
+    color: var(--mb-faint);
+  }
+  .lc {
+    color: var(--mb-text);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mb-muted);
+  max-width: 70ch;
+  &.warn {
+    color: var(--mb-warn);
+  }
+}
+
+.v3 {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--mb-line);
+  color: var(--mb-muted);
+  white-space: nowrap;
+  font-style: normal;
+}
+
+// What's traced: last, so it wins. Inversion plus an outline, not colour alone.
+.hot,
+.jv.hot,
+table.grid th.hot,
+table.grid td.hot,
+table.grid tr.other td.hot,
+pre.sqlp .lc.hot {
+  background: var(--mb-text);
+  color: var(--mb-bg);
+  outline: 1px solid var(--mb-text);
+  small,
+  .cn,
+  .cp {
+    color: var(--mb-bg);
+  }
+}
+.jv.rd {
+  background: color-mix(in srgb, var(--mb-text) 22%, transparent);
+  color: var(--mb-text);
+}
+
+@media (hover: hover) {
+  .vcol:hover:not(.hot),
+  .vwhere:hover:not(.hot) {
+    background: var(--mb-panel-2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jv,
+  td,
+  th,
+  .vcol {
+    transition: background-color 90ms linear;
+  }
+}
+
+// The trace line ---------------------------------------------------------------------------------
+
+.trace {
+  position: sticky;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  background: var(--mb-panel-3);
+  border: 1px solid var(--mb-switch-edge);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: 12.5px/1.6 var(--mb-mono);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  min-height: 42px;
+  overflow-wrap: anywhere;
+  .lab {
+    font: 600 11px var(--mb-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mb-lime);
+    margin-right: 4px;
+  }
+  .chain {
+    flex-basis: 100%;
+  }
+  .lab + .chain {
+    flex-basis: auto;
+  }
+  .dim,
+  .to {
+    color: var(--mb-muted);
+  }
+  .b {
+    font-weight: 600;
+    color: var(--mb-text);
+  }
+}
+
+// Narrow screens: one column. Tables scroll sideways inside their stage.
+@media (max-width: 900px) {
+  .pair,
+  .pair.sql,
+  .tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sh .hint {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .sb {
+    padding: 10px;
+  }
+  .trace {
+    font-size: 11.5px;
+    padding: 8px 10px;
+  }
+}

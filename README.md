@@ -22,6 +22,8 @@ It opens on **FHIR Resources** (`/browsr/resources`), the building blocks every 
 
 It opens on the center of the diagram, the foundation every side shares, with US Core first.
 
+A guide can also have an **interactive guide** of its own, opened by **See it work →** on its row. SQL on FHIR is the first (`/browsr/guides/sql-on-fhir`), for people who know SQL and not FHIR: a four-step picture, then a walkthrough that follows one invented Patient, Observation or Condition through a ViewDefinition into flat view rows, and on through plain SQL into an old database that wasn't built for FHIR. Pointing at, tapping or tabbing to any value traces it through every stage. It has its own address that works whatever the table's settings are (its published release is built on R5, so the default R4 table leaves it out), and the Patient, Observation and Condition cards on FHIR Resources link to it (`?resource=observation`). Every row it shows is computed in the browser by a small runner in `src/core/sof/`; `test/sof.test.ts` holds the view rows to the official reference runner ([FHIR/sql-on-fhir.js](https://github.com/FHIR/sql-on-fhir.js), fetched at a pinned commit by `scripts/sof-reference.ts`) and its shared test suite, and runs the SQL on screen in SQLite to check the old tables. It teaches the published v2.0.0; v3 additions are named and tagged "v3, in ballot" until a refreshed snapshot shows v3 published. It takes no data from the visitor.
+
 Above the table, **Domain** (oncology, imaging, medications, ...) and **Program** (Da Vinci, CARIN, IHE, ...) dropdowns show every guide in that clinical area or program, across all regions. Only one applies at a time. The domain and program tags on each row are shortcuts for the same filter.
 
 ### The rule
