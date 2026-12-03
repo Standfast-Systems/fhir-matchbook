@@ -26,6 +26,8 @@ interface MapGuide {
   realm: string;
   group: string;
   parties?: string[];
+  /** Package ids the guide was published under before a rename; their releases count as its own. */
+  formerly?: string[];
 }
 interface Note {
   name?: string;
@@ -166,6 +168,10 @@ function releasesOf(id: string, p: SnapPackage): Release[] {
 const errors: string[] = [];
 const warnings: string[] = [];
 const guides: Guide[] = [];
+/** The package each catalog guide's release came from, by `${guide}@${version}`. */
+const packageOf = new Map<string, string>();
+/** A renamed guide's former package ids, to the id it is listed under now. */
+const formerOf = new Map<string, string>();
 const ids = new Set(map.guides.map((g) => g.npm));
 const coreIds = new Set(national.map((n) => n.ig));
 for (const id of Object.keys(notes))
@@ -228,7 +234,24 @@ for (const g of map.guides) {
   }
   const note = notes[g.npm] ?? {};
   const parties = (g.parties ?? []).map((x) => PARTY[x]).filter(Boolean);
+  // A renamed guide keeps the releases it published under its former package ids; where both
+  // packages carry a version, the current package's wins.
   const releases = releasesOf(g.npm, p);
+  for (const r of releases) packageOf.set(`${g.npm}@${r.version}`, g.npm);
+  for (const former of g.formerly ?? []) {
+    const fp = snap.packages[former];
+    if (!fp) {
+      warnings.push(`${g.npm}: former package ${former} is not in the snapshot`);
+      continue;
+    }
+    formerOf.set(former, g.npm);
+    for (const r of releasesOf(former, fp)) {
+      if (releases.some((x) => x.version === r.version)) continue;
+      releases.push(r);
+      packageOf.set(`${g.npm}@${r.version}`, former);
+    }
+  }
+  releases.sort((a, b) => semverDesc(a.version, b.version));
   const name = note.name ?? cleanName(g.name);
   guides.push({
     id: g.npm,
@@ -297,12 +320,13 @@ const listed = new Set(guides.map((g) => g.id));
 function guideId(dep: string): string {
   if (listed.has(dep)) return dep;
   const base = dep.replace(/\.(v?\d+(\.\d+)*|r\d+b?)$/, '');
-  return listed.has(base) ? base : dep;
+  const id = listed.has(base) ? base : dep;
+  return formerOf.get(id) ?? id;
 }
 let withUses = 0;
 for (const g of guides) {
   for (const r of g.releases) {
-    const m = shared.manifests[`${g.id}@${r.version}`];
+    const m = shared.manifests[`${packageOf.get(`${g.id}@${r.version}`) ?? g.id}@${r.version}`];
     if (!m) continue;
     r.uses = [
       ...new Set(

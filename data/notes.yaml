@@ -202,9 +202,6 @@ hl7.fhir.uv.bulkdata:
   name: Bulk Data Access
   start: true
   blurb: "Export data for many patients at once, as files, for analytics, reporting or payer exchange."
-org.sql-on-fhir.ig:
-  name: SQL on FHIR
-  blurb: "Define flat, tabular views of FHIR data so analysts can query it with SQL."
 hl7.fhir.uv.sql-on-fhir:
   name: SQL on FHIR
   blurb: "Define flat, tabular views of FHIR data so analysts can query it with SQL."

@@ -1046,12 +1046,6 @@ hl7.fhir.uv.bulkdata:
   - export all patients
   - $export
 
-org.sql-on-fhir.ig:
-  - ViewDefinition
-  - flatten FHIR
-  - analytics
-  - FHIR to tables
-
 hl7.fhir.uv.sql-on-fhir:
   - ViewDefinition
   - flatten FHIR

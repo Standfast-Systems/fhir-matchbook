@@ -77,6 +77,13 @@ const log = (...a: unknown[]) => console.log('[snapshot]', ...a);
 
 async function main() {
   const kb = loadKb();
+  // The package ids renamed guides were published under before (ig-map.yaml `formerly`, which the
+  // KB catalog leaves out): Browsr lists their releases as the guide's own.
+  const formerIds = (
+    parse(readFileSync(join(ROOT, 'data', 'ig-map.yaml'), 'utf8')) as {
+      guides: { formerly?: string[] }[];
+    }
+  ).guides.flatMap((g) => g.formerly ?? []);
   const igList =
     (await getJson<{ guides: IgListEntry[] }>(IG_LIST, { fresh: FRESH }))?.guides ?? [];
   const igByNpm = new Map(igList.map((g) => [g['npm-name'], g]));
@@ -138,9 +145,11 @@ async function main() {
     return packages[name];
   }
 
-  // 1. Every catalog guide, KB rule IG and curated extra.
+  // 1. Every catalog guide (and the ids it was published under before), KB rule IG and curated
+  // extra.
   const names = new Set<string>([
     ...kb.catalog.map((g) => g.npm),
+    ...formerIds,
     ...kb.drivers.flatMap((d) => d.rules.map((r) => r.ig)),
     ...Object.keys(kb.igs),
   ]);
@@ -298,7 +307,9 @@ async function main() {
   const national = parse(
     readFileSync(join(ROOT, 'data', 'national-cores.yaml'), 'utf8'),
   ) as NationalCore[];
-  const browsrIds = [...new Set([...kb.catalog.map((g) => g.npm), ...national.map((n) => n.ig)])]
+  const browsrIds = [
+    ...new Set([...kb.catalog.map((g) => g.npm), ...formerIds, ...national.map((n) => n.ig)]),
+  ]
     .filter((id) => igByNpm.has(id))
     .sort();
   await pool(browsrIds, 8, async (id) => {

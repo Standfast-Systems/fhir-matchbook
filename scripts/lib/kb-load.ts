@@ -34,9 +34,12 @@ export function loadKb(dir = KB_DIR): KnowledgeBase {
   const meta = yaml<MetaFile>(join(dir, 'meta.yaml'));
   const sources =
     yaml<{ sources: Record<string, Omit<Source, 'id'>> }>(join(dir, 'sources.yaml')).sources ?? {};
-  const catalog = yaml<{ groups: Record<string, CatalogGroup>; guides: CatalogGuide[] }>(
-    join(DATA_DIR, 'ig-map.yaml'),
-  );
+  // `formerly` (a renamed guide's earlier package ids) is Browsr's: Initializr pins the current
+  // package only, so its catalog leaves it out.
+  const catalog = yaml<{
+    groups: Record<string, CatalogGroup>;
+    guides: (CatalogGuide & { formerly?: string[] })[];
+  }>(join(DATA_DIR, 'ig-map.yaml'));
   const testkits = yaml<{ testkits: TestKit[] }>(join(dir, 'testkits.yaml')).testkits ?? [];
   const realms = yaml<{ realms: RealmDef[] }>(join(dir, 'realms.yaml')).realms ?? [];
   const igFile = yaml<{ igs: IgExtra[]; chat_defaults?: KnowledgeBase['chatDefaults'] }>(
@@ -66,7 +69,7 @@ export function loadKb(dir = KB_DIR): KnowledgeBase {
     groups: catalog.groups,
     // One name per guide everywhere: the curated short name, else the hand-written one, else the
     // registry title without its "FHIR Implementation Guide" tail.
-    catalog: catalog.guides.map((g) => ({
+    catalog: catalog.guides.map(({ formerly: _formerly, ...g }) => ({
       ...g,
       name: shortNames.get(g.npm) ?? names[g.npm]?.name ?? tidyTitle(g.name),
       registryName: g.name,
