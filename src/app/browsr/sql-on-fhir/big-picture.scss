@@ -1,0 +1,247 @@
+// The four-step picture as HTML, so it reflows on a phone instead of shrinking. Desktop: four
+// columns with arrows between. Tablet: two. Phone: one, arrows pointing down.
+
+:host {
+  display: grid;
+  gap: 16px;
+}
+
+.lede {
+  margin: 0;
+  color: var(--mb-muted);
+  max-width: 68ch;
+  font-size: 15px;
+}
+
+ol.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+  background: var(--mb-panel);
+  border: 1px solid var(--mb-line);
+  border-radius: 10px;
+  padding: 14px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  &.spec {
+    border-color: color-mix(in srgb, var(--mb-lime) 55%, var(--mb-line));
+  }
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  p {
+    margin: 0;
+    color: var(--mb-muted);
+  }
+  // The arrow to the next step.
+  & + .step::before {
+    content: '→';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mb-faint);
+    font-size: 16px;
+  }
+}
+
+.no {
+  font: 600 12px var(--mb-mono);
+  color: var(--mb-bg);
+  background: var(--mb-text);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.owner {
+  font-size: 12.5px;
+  font-weight: 600;
+  &.yours {
+    color: var(--mb-muted);
+  }
+  &.std {
+    color: var(--mb-lime);
+  }
+}
+
+.v3 {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--mb-line);
+  color: var(--mb-muted);
+  white-space: nowrap;
+}
+
+h3.ey {
+  margin: 8px 0 0;
+  font: 600 12px var(--mb-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mb-faint);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--c);
+  margin-right: 6px;
+}
+
+.json {
+  font: 12px/1.6 var(--mb-mono);
+  overflow-x: auto;
+  .jl {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--mb-faint);
+  }
+  .jk {
+    color: var(--mb-muted);
+  }
+  .lands {
+    color: var(--mb-text);
+    box-shadow: 0 2px 0 var(--c);
+  }
+}
+
+.recipes {
+  display: grid;
+  gap: 10px;
+}
+
+.recipe {
+  border-left: 3px solid var(--c);
+  padding-left: 8px;
+  font: 12px/1.55 var(--mb-mono);
+  .rn {
+    font-weight: 600;
+  }
+  .rl {
+    color: var(--mb-muted);
+    overflow-wrap: anywhere;
+  }
+  .kw {
+    color: var(--mb-text);
+  }
+}
+
+.cap {
+  font-size: 13px;
+  code {
+    font-family: var(--mb-mono);
+    color: var(--mb-text);
+  }
+}
+
+.tbl {
+  .tn {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font: 600 12px var(--mb-mono);
+    margin-bottom: 4px;
+  }
+  .count {
+    font-weight: 400;
+    color: var(--mb-faint);
+  }
+}
+
+.tblwrap {
+  overflow-x: auto;
+}
+
+table.grid {
+  border-collapse: collapse;
+  width: 100%;
+  font: 11.5px/1.45 var(--mb-mono);
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    text-align: left;
+    padding: 4px 7px;
+    border: 1px solid var(--mb-line);
+    white-space: nowrap;
+  }
+  th {
+    background: var(--mb-panel-3);
+    border-bottom: 2px solid var(--c, var(--mb-faint));
+    font-weight: 600;
+  }
+  td {
+    background: var(--mb-bg);
+  }
+  td .lands {
+    box-shadow: 0 2px 0 var(--c, transparent);
+  }
+  .num {
+    text-align: right;
+  }
+}
+
+pre.sql {
+  margin: 0;
+  font: 12px/1.55 var(--mb-mono);
+  color: var(--mb-text);
+  background: var(--mb-bg);
+  border: 1px solid var(--mb-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+}
+
+.takeaways {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--mb-muted);
+  max-width: 90ch;
+  strong {
+    color: var(--mb-text);
+  }
+}
+
+@media (max-width: 1000px) {
+  ol.steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  // Two per row: the arrow into the third step would point at nothing.
+  .step:nth-child(odd)::before {
+    content: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  ol.steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .step + .step::before,
+  .step:nth-child(odd) + .step::before {
+    content: '↓' !important;
+    left: 50%;
+    top: -19px;
+    transform: translateX(-50%);
+  }
+}

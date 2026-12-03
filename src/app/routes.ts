@@ -24,6 +24,13 @@ export const routes: Routes = [
         loadComponent: () => import('./browsr/guides-page').then((m) => m.GuidesPage),
         title: 'Implementation Guides — FHIR Browsr',
       },
+      // A guide's interactive guide: inside Implementation Guides, with an address of its own that
+      // works whatever the table's scope settings are. It loads only when opened.
+      {
+        path: 'guides/sql-on-fhir',
+        loadComponent: () => import('./browsr/sql-on-fhir/sof-page').then((m) => m.SofPage),
+        title: 'SQL on FHIR — FHIR Browsr',
+      },
     ],
   },
   {

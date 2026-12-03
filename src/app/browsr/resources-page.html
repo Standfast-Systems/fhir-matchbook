@@ -132,6 +132,14 @@
     }
   </div>
   <p class="sentence">{{ sentence(c.blurb) }}</p>
+  <!-- Three resources the SQL on FHIR guide follows into tables. Not on the made-up Example. -->
+  @if (c.group && tableDemo.has(c.name)) {
+    <p class="table-demo">
+      <a routerLink="/browsr/guides/sql-on-fhir" [queryParams]="{ resource: c.name.toLowerCase() }"
+        >See how this becomes a table →</a
+      >
+    </p>
+  }
 
   @if (c.notes.length || c.relations.length) {
     <div class="notes">

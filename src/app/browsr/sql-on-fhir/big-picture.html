@@ -1,0 +1,123 @@
+<ol class="steps">
+  <li class="step">
+    <h3><span class="no" aria-hidden="true">1</span>FHIR resources</h3>
+    <p>Nested JSON documents: one per patient, result or diagnosis. Made for exchange, not queries.</p>
+    <p class="owner yours">yours: a FHIR server or an export</p>
+  </li>
+  <li class="step spec">
+    <h3><span class="no" aria-hidden="true">2</span>ViewDefinitions</h3>
+    <p>One recipe per table: which fields become which columns. A view runner applies them.</p>
+    <p class="owner std">the standard, since v2</p>
+  </li>
+  <li class="step">
+    <h3><span class="no" aria-hidden="true">3</span>Flat tables</h3>
+    <p>One nested document fans out into several plain tables that any SQL engine can read.</p>
+    <p class="owner yours">yours: any database</p>
+  </li>
+  <li class="step">
+    <h3><span class="no" aria-hidden="true">4</span>Plain SQL</h3>
+    <p>Joins, counts and measures across the tables. Write once, share, run anywhere.</p>
+    <p class="owner yours">
+      yours: any SQL engine. The standard adds SQLView and SQLQuery to package it
+      @if (v3Tag()) {
+        <span class="v3">v3, in ballot</span>
+      }
+    </p>
+  </li>
+</ol>
+
+<h3 class="ey">The same four steps with one patient</h3>
+
+<ol class="steps example">
+  <!-- 1. One nested document -->
+  <li class="step">
+    <span class="visually-hidden">Step 1, one document:</span>
+    <div class="json">
+      @for (line of lines; track $index) {
+        <div class="jl" [style.padding-left.em]="line.depth * 1.1">@for (p of line.parts; track $index) {@switch (p.kind) {@case ('val') {<span [class]="landsIn(p.key) ?? 'left'" [class.lands]="!!landsIn(p.key)">{{ p.text }}</span>}@case ('key') {<span class="jk">{{ p.text }}</span>}@default {<span>{{ p.text }}</span>}}}</div>
+      }
+    </div>
+    <p class="cap">One document, lists inside it.</p>
+  </li>
+
+  <!-- 2. One recipe per table -->
+  <li class="step spec">
+    <span class="visually-hidden">Step 2, three recipes:</span>
+    <div class="recipes">
+      @for (r of recipes; track r.name) {
+        <div class="recipe" [class]="'v-' + r.color">
+          <div class="rn"><span class="dot" aria-hidden="true"></span>{{ r.name }}</div>
+          @if (r.each) {
+            <div class="rl"><span class="kw">forEach</span>: {{ r.each }}</div>
+          }
+          <div class="rl"><span class="kw">column</span>: {{ r.cols }}</div>
+        </div>
+      }
+    </div>
+    <p class="cap">Three recipes, shown simplified. <code>forEach</code> makes a row per list item.</p>
+  </li>
+
+  <!-- 3. The tables the data fans out into -->
+  <li class="step">
+    <span class="visually-hidden">Step 3, three tables:</span>
+    @for (t of tables; track t.name) {
+      <div class="tbl" [class]="'v-' + t.color">
+        <div class="tn"><span><span class="dot" aria-hidden="true"></span>{{ t.name }}</span><span class="count">{{ rowsLabel(t.rows.length) }}</span></div>
+        <div class="tblwrap">
+          <table class="grid">
+            <thead>
+              <tr>
+                @for (c of t.result.cols; track c) {
+                  <th scope="col">{{ c }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of t.rows; track $index; let n = $index) {
+                <tr>
+                  @for (c of t.result.cols; track c) {
+                    <td><span class="lands" [class]="cellLands(t, n, c)">{{ cell(row[c]) }}</span></td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </li>
+
+  <!-- 4. Joined back together in SQL -->
+  <li class="step">
+    <span class="visually-hidden">Step 4, one query:</span>
+    <pre class="sql">{{ query }}</pre>
+    <div class="tblwrap">
+      <table class="grid">
+        <thead>
+          <tr><th scope="col">city</th><th scope="col" class="num">patients</th></tr>
+        </thead>
+        <tbody>
+          @for (r of result; track $index) {
+            <tr><td><span class="lands v-1">{{ cell(r.city) }}</span></td><td class="num">{{ r.patients }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">The tables meet again in SQL, joined on patient_id.</p>
+  </li>
+</ol>
+
+<ul class="takeaways">
+  <li>
+    <strong>One document, many tables.</strong> Every list inside a resource, like addresses and
+    phones, needs a table of its own, tied back by patient_id.
+  </li>
+  <li>
+    <strong>The recipe only flattens.</strong> It reads one kind of resource at a time and never
+    joins. Joining, counting and mapping happen in SQL.
+  </li>
+  <li>
+    <strong>Why a standard helps.</strong> The same recipes give the same tables on every runner,
+    so dashboards, measures and research datasets can share them.
+  </li>
+</ul>

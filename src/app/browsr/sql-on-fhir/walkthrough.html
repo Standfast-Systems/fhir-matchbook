@@ -1,0 +1,245 @@
+<!-- The tabs double as the pipeline map: each resource type, its views, the old tables they load. -->
+<div class="tabs" role="group" aria-label="Resource type">
+  @for (f of flows; track f.rt) {
+    <button
+      type="button"
+      class="tab"
+      [attr.aria-pressed]="f.rt === state().tab"
+      (click)="pickTab(f.rt)"
+    >
+      <span class="rt">{{ f.rt }}</span>
+      <span class="flow">
+        @for (v of f.views; track v.key) {
+          <span class="named"><span class="dot" [class]="'v-' + v.color" aria-hidden="true"></span>{{ v.key }}</span>
+        }
+        <span class="arrow" aria-hidden="true">→</span>
+        @for (t of f.tables; track t.name) {
+          <span class="named"><span class="dot" [class]="'v-' + t.color" aria-hidden="true"></span>{{ t.name }}</span>
+        }
+      </span>
+    </button>
+  }
+</div>
+
+<div class="pair">
+  <!-- 1. The resource -->
+  <section class="stage" aria-labelledby="sof-s1">
+    <div class="sh">
+      <span class="no" aria-hidden="true">1</span>
+      <h3 id="sof-s1" class="ttl">FHIR resource</h3>
+      <span class="hint">{{ count().landed }} of {{ count().total }} values land in a column</span>
+    </div>
+    <div class="sb">
+      <div class="chips" role="group" aria-label="Example record">
+        @for (r of records(); track r.id) {
+          <button type="button" class="chip" [attr.aria-pressed]="r.id === model().res.id" (click)="pickRecord(r.id)">
+            {{ r.id }} · {{ label(r.id) }}
+          </button>
+        }
+      </div>
+      <div class="legend">
+        <span><span class="k solid">"value"</span> lands in a column</span>
+        <span><span class="k dotted">"value"</span> only used to pick or filter</span>
+        <span><span class="k faded">"value"</span> left behind</span>
+      </div>
+      @for (v of skips(); track v.key) {
+        <p class="skipnote">
+          <code>{{ v.key }}</code> skips this resource. Its <code>where</code> is false, so it produces no rows at all.
+        </p>
+      }
+      <div class="json" data-group="json" role="group" [attr.aria-label]="model().res.id + ' as JSON'">
+        @for (line of lines(); track $index) {
+          <div class="jl" [class.live]="lineLive(line)" [class.ctx]="lineCtx(line)" [style.padding-left.em]="line.depth * 1.3">@for (p of line.parts; track $index) {@switch (p.kind) {@case ('val') {<span [class]="valClass(p.key)" [style]="valStyle(p.key)" [attr.data-t]="'json|' + p.key" tabindex="-1">{{ p.text }}</span>}@case ('key') {<span class="jk">{{ p.text }}</span>}@default {<span>{{ p.text }}</span>}}}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The recipe -->
+  <section class="stage" aria-labelledby="sof-s2">
+    <div class="sh">
+      <span class="no" aria-hidden="true">2</span>
+      <h3 id="sof-s2" class="ttl">ViewDefinition</h3>
+      <span class="hint">YAML for space. On the wire it is JSON.</span>
+    </div>
+    <div class="sb" data-group="defs" role="group" aria-label="ViewDefinition lines">
+      @for (v of model().views; track v.key) {
+        <div class="vd" [class]="'v-' + v.color">
+          <div class="vh">
+            <span class="vn"><span class="dot" aria-hidden="true"></span>{{ v.key }}</span>
+            <span class="io">{{ io(v) }}</span>
+          </div>
+          <div class="vb">
+            @for (l of defLines(v); track $index) {
+              @switch (l.kind) {
+                @case ('txt') {
+                  <div class="vl" [style.padding-left.em]="l.depth * 1.2">{{ l.text }}<span class="cp">{{ l.value }}</span></div>
+                }
+                @case ('where') {
+                  <div
+                    class="vwhere"
+                    [class.hot]="hot('w:' + v.key)"
+                    [style.margin-left.em]="l.depth * 1.2"
+                    [attr.data-t]="'where|' + v.key"
+                    tabindex="-1"
+                  >- {{ '{' }} path: <span class="cp">{{ l.path }}</span> {{ '}' }}</div>
+                }
+                @case ('each') {
+                  <div class="vl" [style.padding-left.em]="l.depth * 1.2">
+                    {{ l.lead }}@if (l.switchable) {<span class="seg" role="group" aria-label="Iteration keyword"><button type="button" [attr.aria-pressed]="state().addr === 'forEach'" (click)="pickAddr('forEach')">forEach</button><button type="button" [attr.aria-pressed]="state().addr === 'forEachOrNull'" (click)="pickAddr('forEachOrNull')">forEachOrNull</button></span>} @else {<span>{{ l.keyword }}</span>}: <span class="cp">{{ l.value }}</span>
+                  </div>
+                }
+                @case ('col') {
+                  <div
+                    class="vcol"
+                    [class.hot]="hot('vc:' + v.key + '.' + l.col)"
+                    [style.margin-left.em]="l.depth * 1.2"
+                    [attr.data-t]="'vc|' + v.key + '|' + l.col + '|'"
+                    tabindex="-1"
+                  >- {{ '{' }} name: <span class="cn">{{ l.col }}</span>, path: <span class="cp">{{ l.path }}</span> {{ '}' }}</div>
+                }
+              }
+            }
+          </div>
+          <p class="aside">
+            @for (s of code(v.aside); track $index) {@if (s.code) {<code>{{ s.text }}</code>} @else {<span>{{ s.text }}</span>}}
+          </p>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<!-- 3. The rows -->
+<section class="stage" aria-labelledby="sof-s3">
+  <div class="sh">
+    <span class="no" aria-hidden="true">3</span>
+    <h3 id="sof-s3" class="ttl">View rows</h3>
+    <span class="hint">What a runner hands to any SQL engine. Faded rows come from the other records; pick one to load it.</span>
+  </div>
+  <div class="sb" data-group="rows" role="group" aria-label="View rows">
+    @for (v of model().views; track v.key) {
+      <div class="grid-block" [class]="'v-' + v.color">
+        <div class="tname"><span class="dot" aria-hidden="true"></span>{{ v.key }}</div>
+        <div class="tblwrap">
+          <table class="grid">
+            <thead>
+              <tr>
+                @for (c of v.result.cols; track c) {
+                  <th scope="col" [class.hot]="hot('vc:' + v.key + '.' + c)" [attr.data-t]="'vc|' + v.key + '|' + c + '|'" tabindex="-1">{{ c }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of v.result.rows; track $index; let n = $index) {
+                <tr [attr.data-res]="row.res" [class.other]="row.res !== model().res.id">
+                  @for (c of v.result.cols; track c) {
+                    <td
+                      [class.null]="row.cells[c].v == null"
+                      [class.hot]="hot('vc:' + v.key + '.' + c + '#' + n)"
+                      [attr.data-t]="'vc|' + v.key + '|' + c + '|' + n"
+                      tabindex="-1"
+                    >{{ cell(row.cells[c].v) }}</td>
+                  }
+                </tr>
+              } @empty {
+                <tr><td class="null" [attr.colspan]="v.result.cols.length">No rows</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- 4 and 5. The mapping SQL and the old table, one pair per table -->
+@for (x of legacy(); track x.t.name) {
+  <div class="pair sql" [class]="'v-' + x.t.v.color">
+    <section class="stage" [attr.aria-label]="'Mapping SQL: ' + x.t.view + ' to ' + x.t.name">
+      <div class="sh">
+        <span class="no" aria-hidden="true">4</span>
+        <h3 class="ttl">Mapping SQL</h3>
+        <span class="hint">{{ x.t.view }} → {{ x.t.name }}</span>
+      </div>
+      <div class="sb">
+        <pre class="sqlp" [attr.data-group]="'sql:' + x.t.name" role="group" [attr.aria-label]="'SQL that loads ' + x.t.name">@for (s of x.sql; track $index) {@if (s.lc) {<span class="lc" [class.hot]="hot('lc:' + s.lc)" [attr.data-t]="'lc|' + s.lc.replace('.', '|') + '|'" tabindex="-1">{{ s.text }}</span>} @else if (s.kw) {<span class="kw">{{ s.text }}</span>} @else {<span>{{ s.text }}</span>}}</pre>
+        @if (x.first) {
+          <div class="xw">
+            <div class="tname plain">XWALK_PT <span class="io">yours to build and maintain; no view can produce it</span></div>
+            <div class="tblwrap">
+              <table class="grid">
+                <thead><tr><th scope="col">fhir_id</th><th scope="col">pt_no</th></tr></thead>
+                <tbody>
+                  @for (w of xwalk; track w.fhir_id) {
+                    <tr><td>{{ w.fhir_id }}</td><td>{{ w.pt_no }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="stage" [attr.aria-label]="'Legacy table ' + x.t.name">
+      <div class="sh">
+        <span class="no" aria-hidden="true">5</span>
+        <h3 class="ttl">Legacy table</h3>
+        <span class="hint">{{ x.t.about }}</span>
+      </div>
+      <div class="sb">
+        <div>
+          <div class="tname"><span class="dot" aria-hidden="true"></span>{{ x.t.name }} <span class="io">{{ x.t.v.result.rows.length }} view rows in, {{ x.t.rows.length }} rows loaded</span></div>
+          <div class="tblwrap" [attr.data-group]="'legacy:' + x.t.name" role="group" [attr.aria-label]="x.t.name + ' rows'">
+            <table class="grid">
+              <thead>
+                <tr>
+                  @for (c of x.t.cols; track c.n) {
+                    <th scope="col" [class.hot]="hot('lc:' + x.t.name + '.' + c.n)" [attr.data-t]="'lc|' + x.t.name + '|' + c.n + '|'" tabindex="-1">
+                      {{ c.n }}<small>{{ c.t }}</small><small>← {{ c.src }}</small>
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of x.t.rows; track $index) {
+                  <tr [attr.data-res]="r.res" [class.other]="r.res !== model().res.id">
+                    @for (c of x.t.cols; track c.n) {
+                      <td
+                        [class.null]="r.vals[c.n] == null"
+                        [class.hot]="hot('lc:' + x.t.name + '.' + c.n + '#' + r.from)"
+                        [attr.data-t]="'lc|' + x.t.name + '|' + c.n + '|' + r.from"
+                        tabindex="-1"
+                      >{{ cell(r.vals[c.n]) }}</td>
+                    }
+                  </tr>
+                } @empty {
+                  <tr><td class="null" [attr.colspan]="x.t.cols.length">No rows</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        @for (n of x.notes; track $index) {
+          <p class="note" [class.warn]="n.warn">
+            @if (n.warn) {<span class="visually-hidden">Note: </span>}{{ n.text }}
+            @if (n.v3 && v3Tag()) {<span class="v3">v3, in ballot</span>}
+          </p>
+        }
+      </div>
+    </section>
+  </div>
+}
+
+<!-- The trace line: what is lit up, in words. Stays in view while inside the walkthrough. -->
+<div class="trace" aria-live="polite">
+  <span class="lab">Trace</span>
+  @if (hl().lines.length) {
+    @for (line of hl().lines; track $index) {
+      <span class="chain">@for (s of line; track $index) {@if (s.arrow) {<span class="to" aria-label="to"> → </span>} @else {<span [class.dim]="s.dim" [class.b]="s.strong">{{ s.text }}</span>}}</span>
+    }
+  } @else {
+    <span class="dim">Point at, tap or tab to any JSON value, recipe line, column, cell or piece of SQL to follow it from the resource to the old table. Tap again or press Escape to let go.</span>
+  }
+</div>
