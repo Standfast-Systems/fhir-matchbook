@@ -12,34 +12,24 @@ export const DATA: Record<ResourceType, Resource[]> = {
     {
       resourceType: 'Patient',
       id: 'pat-1',
-      identifier: [
-        { system: 'http://lakeview.example/mrn', value: 'MRN-004417' },
-        { system: 'http://payer.example/member', value: 'W8842201' },
-      ],
-      name: [
-        { use: 'official', family: 'Okafor', given: ['Renee', 'A.'] },
-        { use: 'nickname', given: ['Ren'] },
-      ],
+      name: [{ family: 'Okafor', given: ['Renee'] }],
+      gender: 'female',
+      birthDate: '1968-03-14',
       telecom: [
         { system: 'phone', use: 'home', value: '937-555-0142' },
         { system: 'phone', use: 'mobile', value: '937-555-0199' },
-        { system: 'email', value: 'renee.okafor@example.org' },
       ],
-      gender: 'female',
-      birthDate: '1968-03-14',
       address: [
-        { use: 'home', line: ['212 Tannery Row', 'Apt 4'], city: 'Dayton', state: 'OH', postalCode: '45402-4410' },
-        { use: 'work', line: ['900 Depot St'], city: 'Kettering', state: 'OH', postalCode: '45429' },
+        { use: 'home', city: 'Dayton', postalCode: '45402-4410' },
+        { use: 'work', city: 'Kettering', postalCode: '45429' },
       ],
-      managingOrganization: { reference: 'Organization/lakeview-clinic' },
     },
     {
       resourceType: 'Patient',
       id: 'pat-2',
-      identifier: [{ system: 'http://lakeview.example/mrn', value: 'MRN-004602' }],
-      name: [{ use: 'official', family: 'Whitlock', given: ['Dana'] }],
-      telecom: [{ system: 'phone', use: 'mobile', value: '937-555-0177' }],
+      name: [{ family: 'Whitlock', given: ['Dana'] }],
       birthDate: '1981-11-02',
+      telecom: [{ system: 'phone', use: 'mobile', value: '937-555-0177' }],
     },
   ],
   Observation: [
@@ -47,20 +37,17 @@ export const DATA: Record<ResourceType, Resource[]> = {
       resourceType: 'Observation',
       id: 'obs-1',
       status: 'final',
-      category: [
-        { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/observation-category', code: 'vital-signs' }] },
-      ],
-      code: { coding: [{ system: 'http://loinc.org', code: '85354-9', display: 'Blood pressure panel' }] },
+      code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }] },
       subject: { reference: 'Patient/pat-1' },
       effectiveDateTime: '2026-02-10T09:40:00-05:00',
       component: [
         {
-          code: { coding: [{ system: 'http://loinc.org', code: '8480-6', display: 'Systolic blood pressure' }] },
-          valueQuantity: { value: 148, unit: 'mmHg', system: 'http://unitsofmeasure.org', code: 'mm[Hg]' },
+          code: { coding: [{ system: 'http://loinc.org', code: '8480-6' }] },
+          valueQuantity: { value: 148, unit: 'mmHg' },
         },
         {
-          code: { coding: [{ system: 'http://loinc.org', code: '8462-4', display: 'Diastolic blood pressure' }] },
-          valueQuantity: { value: 92, unit: 'mmHg', system: 'http://unitsofmeasure.org', code: 'mm[Hg]' },
+          code: { coding: [{ system: 'http://loinc.org', code: '8462-4' }] },
+          valueQuantity: { value: 92, unit: 'mmHg' },
         },
       ],
     },
@@ -68,17 +55,17 @@ export const DATA: Record<ResourceType, Resource[]> = {
       resourceType: 'Observation',
       id: 'obs-2',
       status: 'final',
-      code: { coding: [{ system: 'http://loinc.org', code: '85354-9', display: 'Blood pressure panel' }] },
+      code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }] },
       subject: { reference: 'Patient/pat-2' },
       effectiveDateTime: '2026-03-02T14:15:00-05:00',
       component: [
         {
           code: { coding: [{ system: 'http://loinc.org', code: '8480-6' }] },
-          valueQuantity: { value: 126, unit: 'mmHg', system: 'http://unitsofmeasure.org', code: 'mm[Hg]' },
+          valueQuantity: { value: 126, unit: 'mmHg' },
         },
         {
           code: { coding: [{ system: 'http://loinc.org', code: '8462-4' }] },
-          valueQuantity: { value: 78, unit: 'mmHg', system: 'http://unitsofmeasure.org', code: 'mm[Hg]' },
+          valueQuantity: { value: 78, unit: 'mmHg' },
         },
       ],
     },
@@ -86,19 +73,17 @@ export const DATA: Record<ResourceType, Resource[]> = {
       resourceType: 'Observation',
       id: 'obs-3',
       status: 'final',
-      code: { coding: [{ system: 'http://loinc.org', code: '29463-7', display: 'Body weight' }] },
+      code: { coding: [{ system: 'http://loinc.org', code: '29463-7' }] },
       subject: { reference: 'Patient/pat-1' },
       effectiveDateTime: '2026-02-10T09:38:00-05:00',
-      valueQuantity: { value: 81.6, unit: 'kg', system: 'http://unitsofmeasure.org', code: 'kg' },
+      valueQuantity: { value: 81.6, unit: 'kg' },
     },
   ],
   Condition: [
     {
       resourceType: 'Condition',
       id: 'cond-1',
-      clinicalStatus: {
-        coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'active' }],
-      },
+      clinicalStatus: { coding: [{ code: 'active' }] },
       code: {
         coding: [
           { system: 'http://snomed.info/sct', code: '44054006', display: 'Diabetes mellitus type 2' },
@@ -108,7 +93,6 @@ export const DATA: Record<ResourceType, Resource[]> = {
             display: 'Type 2 diabetes mellitus with hyperglycemia',
           },
         ],
-        text: 'Type 2 diabetes',
       },
       subject: { reference: 'Patient/pat-1' },
       onsetDateTime: '2019-06-01',
@@ -116,9 +100,7 @@ export const DATA: Record<ResourceType, Resource[]> = {
     {
       resourceType: 'Condition',
       id: 'cond-2',
-      clinicalStatus: {
-        coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'active' }],
-      },
+      clinicalStatus: { coding: [{ code: 'active' }] },
       code: { coding: [{ system: 'http://snomed.info/sct', code: '38341003', display: 'Hypertensive disorder' }] },
       subject: { reference: 'Patient/pat-2' },
       onsetDateTime: '2022-11-15',
@@ -126,18 +108,8 @@ export const DATA: Record<ResourceType, Resource[]> = {
     {
       resourceType: 'Condition',
       id: 'cond-3',
-      clinicalStatus: {
-        coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'resolved' }],
-      },
-      code: {
-        coding: [
-          {
-            system: 'http://hl7.org/fhir/sid/icd-10-cm',
-            code: 'J06.9',
-            display: 'Acute upper respiratory infection, unspecified',
-          },
-        ],
-      },
+      clinicalStatus: { coding: [{ code: 'resolved' }] },
+      code: { coding: [{ system: 'http://hl7.org/fhir/sid/icd-10-cm', code: 'J06.9', display: 'Acute upper respiratory infection, unspecified' }] },
       subject: { reference: 'Patient/pat-1' },
       onsetDateTime: '2025-12-28',
     },
@@ -186,19 +158,15 @@ export const VIEWS: readonly ExampleView[] = [
         {
           column: [
             { name: 'patient_id', path: 'getResourceKey()' },
-            { name: 'mrn', path: "identifier.where(system = 'http://lakeview.example/mrn').value.first()" },
-            { name: 'family_name', path: "name.where(use = 'official').family.first()" },
-            { name: 'given_name', path: "name.where(use = 'official').given.first()" },
+            { name: 'family_name', path: 'name.family.first()' },
             { name: 'gender', path: 'gender' },
             { name: 'birth_date', path: 'birthDate' },
-            { name: 'home_phone', path: "telecom.where(system = 'phone' and use = 'home').value.first()" },
-            { name: 'email', path: "telecom.where(system = 'email').value.first()" },
+            { name: 'home_phone', path: "telecom.where(use = 'home').value.first()" },
           ],
         },
       ],
     },
-    aside:
-      'No `forEach`, so one resource makes exactly one row. Lists are handled by picking one item: the official name, the home phone.',
+    aside: 'No `forEach`, so one resource makes exactly one row. A list is handled by picking one item: the home phone.',
   },
   {
     key: 'patient_addresses',
@@ -214,10 +182,7 @@ export const VIEWS: readonly ExampleView[] = [
           forEach: 'address',
           column: [
             { name: 'addr_use', path: 'use' },
-            { name: 'line1', path: 'line[0]' },
-            { name: 'line2', path: 'line[1]' },
             { name: 'city', path: 'city' },
-            { name: 'state', path: 'state' },
             { name: 'postal_code', path: 'postalCode' },
           ],
         },
@@ -234,21 +199,14 @@ export const VIEWS: readonly ExampleView[] = [
       name: 'blood_pressures',
       status: 'active',
       resource: 'Observation',
-      where: [{ path: "code.coding.where(system = 'http://loinc.org' and code = '85354-9').exists()" }],
+      where: [{ path: "code.coding.code = '85354-9'" }],
       select: [
         {
           column: [
-            { name: 'observation_id', path: 'getResourceKey()' },
             { name: 'patient_id', path: 'subject.getReferenceKey(Patient)' },
             { name: 'effective', path: 'effective.ofType(dateTime)' },
-            {
-              name: 'systolic',
-              path: "component.where(code.coding.where(code = '8480-6').exists()).value.ofType(Quantity).value.first()",
-            },
-            {
-              name: 'diastolic',
-              path: "component.where(code.coding.where(code = '8462-4').exists()).value.ofType(Quantity).value.first()",
-            },
+            { name: 'systolic', path: "component.where(code.coding.code = '8480-6').value.ofType(Quantity).value" },
+            { name: 'diastolic', path: "component.where(code.coding.code = '8462-4').value.ofType(Quantity).value" },
           ],
         },
       ],
@@ -267,7 +225,6 @@ export const VIEWS: readonly ExampleView[] = [
       select: [
         {
           column: [
-            { name: 'condition_id', path: 'getResourceKey()' },
             { name: 'patient_id', path: 'subject.getReferenceKey(Patient)' },
             { name: 'clinical_status', path: 'clinicalStatus.coding.code.first()' },
             { name: 'onset_date', path: 'onset.ofType(dateTime)' },

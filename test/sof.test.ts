@@ -246,11 +246,11 @@ test('forEach vs forEachOrNull: a row of NULLs and a junk row in PT_ADDR', () =>
   assert.equal(run('patient_addresses').rows.filter((r) => r.res === 'pat-2').length, 0);
   const nulls = run('patient_addresses', 'forEachOrNull').rows.filter((r) => r.res === 'pat-2');
   assert.equal(nulls.length, 1);
-  assert.ok(['addr_use', 'line1', 'city', 'postal_code'].every((c) => nulls[0].cells[c].v === null));
+  assert.ok(['addr_use', 'city', 'postal_code'].every((c) => nulls[0].cells[c].v === null));
   assert.equal(legacy('PT_ADDR').some((r) => r.res === 'pat-2'), false);
   const junk = legacy('PT_ADDR', 'forEachOrNull').filter((r) => r.res === 'pat-2');
   assert.deepEqual(junk.map((r) => r.vals['ADDR_TYPE']), ['O']);
-  assert.equal(junk[0].vals['LINE1'], null);
+  assert.equal(junk[0].vals['CITY'], null);
 });
 
 test('where drops a resource: the body weight produces no rows', () => {

@@ -48,20 +48,17 @@ export const LEGACY: readonly LegacyTable[] = [
     about: 'One row per patient, keyed by the old system’s own integer.',
     cols: [
       { n: 'PT_NO', t: 'INTEGER', src: 'patient_id', x: 'x.pt_no', how: 'looked up in XWALK_PT', f: (_r, pt) => pt },
-      { n: 'MRN', t: 'VARCHAR(12)', src: 'mrn', x: 'p.mrn', how: 'copied', f: (r) => r['mrn'] },
       { n: 'LAST_NM', t: 'VARCHAR(30)', src: 'family_name', x: 'UPPER(p.family_name)', how: 'upper-cased', f: (r) => up(r['family_name']) },
-      { n: 'FIRST_NM', t: 'VARCHAR(30)', src: 'given_name', x: 'UPPER(p.given_name)', how: 'upper-cased', f: (r) => up(r['given_name']) },
       {
         n: 'SEX_CD',
         t: 'CHAR(1)',
         src: 'gender',
-        x: "CASE p.gender WHEN 'female' THEN 'F'\n     WHEN 'male' THEN 'M' ELSE 'U' END",
+        x: "CASE p.gender\n  WHEN 'female' THEN 'F'\n  WHEN 'male' THEN 'M'\n  ELSE 'U' END",
         how: 'female to F, male to M, anything else to U',
         f: (r) => (r['gender'] === 'female' ? 'F' : r['gender'] === 'male' ? 'M' : 'U'),
       },
       { n: 'DOB_DT', t: 'CHAR(8)', src: 'birth_date', x: "REPLACE(p.birth_date, '-', '')", how: 'dashes stripped to YYYYMMDD', f: (r) => rep(r['birth_date'], '-', '') },
       { n: 'HOME_PHONE', t: 'CHAR(10)', src: 'home_phone', x: "REPLACE(p.home_phone, '-', '')", how: 'dashes stripped', f: (r) => rep(r['home_phone'], '-', '') },
-      { n: 'EMAIL_ADDR', t: 'VARCHAR(60)', src: 'email', x: 'p.email', how: 'copied', f: (r) => r['email'] },
     ],
   },
   {
@@ -75,14 +72,11 @@ export const LEGACY: readonly LegacyTable[] = [
         n: 'ADDR_TYPE',
         t: 'CHAR(1)',
         src: 'addr_use',
-        x: "CASE a.addr_use WHEN 'home' THEN 'H'\n     WHEN 'work' THEN 'W' ELSE 'O' END",
+        x: "CASE a.addr_use\n  WHEN 'home' THEN 'H'\n  WHEN 'work' THEN 'W'\n  ELSE 'O' END",
         how: 'home to H, work to W, anything else to O',
         f: (r) => (r['addr_use'] === 'home' ? 'H' : r['addr_use'] === 'work' ? 'W' : 'O'),
       },
-      { n: 'LINE1', t: 'VARCHAR(40)', src: 'line1', x: 'a.line1', how: 'copied', f: (r) => r['line1'] },
-      { n: 'LINE2', t: 'VARCHAR(40)', src: 'line2', x: 'a.line2', how: 'copied', f: (r) => r['line2'] },
       { n: 'CITY', t: 'VARCHAR(30)', src: 'city', x: 'UPPER(a.city)', how: 'upper-cased', f: (r) => up(r['city']) },
-      { n: 'ST', t: 'CHAR(2)', src: 'state', x: 'a.state', how: 'copied', f: (r) => r['state'] },
       {
         n: 'ZIP5',
         t: 'CHAR(5)',
@@ -156,7 +150,7 @@ export const LEGACY: readonly LegacyTable[] = [
         n: 'ACTIVE_FLG',
         t: 'CHAR(1)',
         src: 'clinical_status',
-        x: "CASE d.clinical_status WHEN 'active' THEN 'Y' ELSE 'N' END",
+        x: "CASE d.clinical_status\n  WHEN 'active' THEN 'Y'\n  ELSE 'N' END",
         how: 'active to Y, anything else to N',
         f: (r) => (r['clinical_status'] === 'active' ? 'Y' : 'N'),
       },
@@ -171,35 +165,38 @@ export interface SqlSegment {
   lc?: string;
 }
 
-/** The mapping SQL, in pieces the page can light up. Joined, it is exactly what the tests run. */
+/**
+ * The mapping SQL, in pieces the page can light up. Joined, it is exactly what the tests run.
+ * Laid out for a narrow column: short indents, one output column per line.
+ */
 export function sqlSegments(t: LegacyTable): SqlSegment[] {
   const s: SqlSegment[] = [];
   const kw = (text: string) => s.push({ text, kw: true });
   const tx = (text: string) => s.push({ text });
   kw('INSERT INTO ');
-  tx(t.name + '\n  (');
+  tx(t.name + ' (');
   t.cols.forEach((c, n) => {
     if (n) tx(', ');
     s.push({ text: c.n, lc: t.name + '.' + c.n });
   });
   tx(')\n');
+  kw('SELECT');
   t.cols.forEach((c, n) => {
-    if (n) tx(',\n');
-    kw(n ? '       ' : 'SELECT ');
-    s.push({ text: c.x.split('\n').join('\n       '), lc: t.name + '.' + c.n });
+    tx((n ? ',' : '') + '\n  ');
+    s.push({ text: c.x.split('\n').join('\n  '), lc: t.name + '.' + c.n });
     kw(' AS ');
     tx(c.n);
   });
   tx('\n');
-  kw('FROM   ');
+  kw('FROM ');
   tx(t.view + ' ' + t.alias + '\n');
-  kw('JOIN   ');
-  tx('XWALK_PT x ');
-  kw('ON');
-  tx(' x.fhir_id = ' + t.alias + '.patient_id');
+  kw('JOIN ');
+  tx('XWALK_PT x\n  ');
+  kw('ON ');
+  tx('x.fhir_id = ' + t.alias + '.patient_id');
   if (t.where) {
     tx('\n');
-    kw('WHERE  ');
+    kw('WHERE ');
     tx(t.where.x);
   }
   tx(';');

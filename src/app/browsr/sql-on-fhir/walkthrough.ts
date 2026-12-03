@@ -11,7 +11,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { DATA, RESOURCE_TYPES, VIEWS, XWALK, type AddrKeyword, type ResourceType } from '../../../core/sof/examples';
 import { jsonLines, type JsonLine } from '../../../core/sof/json-lines';
-import { LEGACY, sqlSegments } from '../../../core/sof/legacy';
+import { LEGACY, sqlSegments, type SqlSegment } from '../../../core/sof/legacy';
 import type { Select } from '../../../core/sof/runner';
 import {
   START,
@@ -28,17 +28,34 @@ import {
 } from '../../../core/sof/walk';
 import { codeSplit } from './code-split';
 
-/** One line of a ViewDefinition as the page prints it (YAML, for space). */
+/** One line of a ViewDefinition as the page prints it: shortened, one column per line. */
 interface DefLine {
-  depth: number;
   kind: 'txt' | 'where' | 'col' | 'each';
-  lead?: string;
   text?: string;
   value?: string;
   col?: string;
   path?: string;
   keyword?: AddrKeyword;
   switchable?: boolean;
+}
+
+/** The SQL split into lines, each with its indent, so a wrapped line can hang under its own start. */
+function sqlLines(segs: SqlSegment[]): { indent: number; segs: SqlSegment[] }[] {
+  const lines: { indent: number; segs: SqlSegment[] }[] = [{ indent: 0, segs: [] }];
+  for (const seg of segs)
+    seg.text.split('\n').forEach((piece, n) => {
+      if (n) lines.push({ indent: 0, segs: [] });
+      const line = lines[lines.length - 1];
+      let text = piece;
+      // Spaces before a line's first text are its indent, even when they arrive in pieces.
+      if (!line.segs.length) {
+        const lead = text.length - text.trimStart().length;
+        line.indent += lead;
+        text = text.slice(lead);
+      }
+      if (text) line.segs.push({ ...seg, text });
+    });
+  return lines;
 }
 
 /** The five-stage walkthrough: resource → ViewDefinition → view rows → mapping SQL → old table. */
@@ -74,7 +91,7 @@ export class SofWalkthrough {
   protected readonly model = computed(() => compute(this.state()));
   protected readonly use = computed(() => usage(this.model()));
   protected readonly count = computed(() => coverage(this.model(), this.use()));
-  protected readonly lines = computed<JsonLine[]>(() => jsonLines(this.model().res));
+  protected readonly lines = computed<JsonLine[]>(() => jsonLines(this.model().res, { nested: true }));
   protected readonly hl = computed(() => highlight(this.model(), this.preview() ?? this.pin()));
   protected readonly skips = computed(() => this.model().views.filter((v) => this.model().res.id in v.result.skipped));
   protected readonly records = computed(() => DATA[this.state().tab]);
@@ -92,14 +109,23 @@ export class SofWalkthrough {
     };
   });
 
+  /** Each old table with its SQL and the rows the shown record loads into it. */
   protected readonly legacy = computed(() =>
-    this.model().legacy.map((t, i) => ({
+    this.model().legacy.map((t) => ({
       t,
-      first: i === 0,
-      sql: sqlSegments(t),
-      notes: notesFor(t, this.state().addr),
+      sql: sqlLines(sqlSegments(t)),
+      rows: t.rows.filter((r) => r.res === this.model().res.id),
     })),
   );
+
+  /** What to notice, from what the views and the SQL did. */
+  protected readonly notes = computed(() => this.model().legacy.flatMap((t) => notesFor(t, this.state().addr)));
+
+  /** Views whose parts are lit up: the trace line adds what to notice about each. */
+  protected readonly litViews = computed(() => {
+    const hot = [...this.hl().hot];
+    return this.model().views.filter((v) => hot.some((k) => k.startsWith('vc:' + v.key + '.') || k === 'w:' + v.key));
+  });
 
   /** Which group's item has the one tab stop, by group name. */
   private readonly active = new Map<string, string>();
@@ -158,14 +184,7 @@ export class SofWalkthrough {
   }
 
   protected onClick(e: MouseEvent) {
-    const t = e.target as HTMLElement;
-    if (t.closest('button')) return;
-    // A faded row from another record: load that record.
-    const row = t.closest<HTMLElement>('tr[data-res]');
-    if (row && row.dataset['res'] !== this.model().res.id) {
-      this.pickRecord(row.dataset['res'] ?? '');
-      return;
-    }
+    if ((e.target as HTMLElement).closest('button')) return;
     const el = this.target(e);
     if (el) this.toggle(el);
   }
@@ -200,9 +219,7 @@ export class SofWalkthrough {
     if (!el) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const row = el.closest<HTMLElement>('tr[data-res]');
-      if (row && row.dataset['res'] !== this.model().res.id) this.pickRecord(row.dataset['res'] ?? '');
-      else this.toggle(el);
+      this.toggle(el);
       return;
     }
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -Infinity, End: Infinity }[e.key];
@@ -269,42 +286,35 @@ export class SofWalkthrough {
     return ctx.size > 0 && line.blocks.some((b) => ctx.has(b));
   }
 
-  protected io(v: ComputedView): string {
-    const n = this.records().length;
-    const kept = n - Object.keys(v.result.skipped).length;
-    return `${n} resources in, ${kept < n ? kept + ' pass where, ' : ''}${v.result.rows.length} rows out`;
+  /** The shown record's rows in a view, with their place among all the view's rows. */
+  protected viewRows(v: ComputedView) {
+    return v.result.rows.map((r, n) => ({ r, n })).filter((x) => x.r.res === this.model().res.id);
   }
 
+  /** A column name in pieces, each ending at an underscore: it may break there when its cell is narrow. */
+  protected brk(name: string): string[] {
+    return name.split(/(?<=_)/);
+  }
+
+  protected rowsLabel(n: number): string {
+    return n === 1 ? '1 row' : n + ' rows';
+  }
+
+  /** The recipe, shortened: the resource, any where, then each select's columns under its keyword. */
   protected defLines(v: ComputedView): DefLine[] {
-    const out: DefLine[] = [{ depth: 0, kind: 'txt', text: 'resource: ', value: v.def.resource }];
+    const out: DefLine[] = [{ kind: 'txt', text: 'resource: ', value: v.def.resource }];
     if (v.def.where) {
-      out.push({ depth: 0, kind: 'txt', text: 'where:' });
-      for (const w of v.def.where) out.push({ depth: 1, kind: 'where', path: w.path });
+      out.push({ kind: 'txt', text: 'where:' });
+      for (const w of v.def.where) out.push({ kind: 'where', path: w.path });
     }
-    out.push({ depth: 0, kind: 'txt', text: 'select:' });
-    const sel = (s: Select, d: number) => {
-      let first = true;
-      const lead = () => {
-        const l = first ? '- ' : '  ';
-        first = false;
-        return l;
-      };
+    const sel = (s: Select) => {
       const keyword: AddrKeyword | null = s.forEach ? 'forEach' : s.forEachOrNull ? 'forEachOrNull' : null;
       if (keyword)
-        out.push({
-          depth: d,
-          kind: 'each',
-          lead: lead(),
-          keyword,
-          value: s.forEach ?? s.forEachOrNull,
-          switchable: v.key === 'patient_addresses',
-        });
-      if (s.column) {
-        out.push({ depth: d, kind: 'txt', text: lead() + 'column:' });
-        for (const c of s.column) out.push({ depth: d + 2, kind: 'col', col: c.name, path: c.path });
-      }
+        out.push({ kind: 'each', keyword, value: s.forEach ?? s.forEachOrNull, switchable: v.key === 'patient_addresses' });
+      else out.push({ kind: 'txt', text: 'column:' });
+      for (const c of s.column ?? []) out.push({ kind: 'col', col: c.name, path: c.path });
     };
-    for (const s of v.def.select) sel(s, 1);
+    for (const s of v.def.select) sel(s);
     return out;
   }
 

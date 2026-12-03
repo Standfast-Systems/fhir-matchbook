@@ -1,6 +1,6 @@
 // Lays a FHIR resource out as indented JSON lines, keeping the path of every primitive value so
-// the walkthrough can mark and trace it. Short flat objects and lists of primitives stay on one
-// line, as in the prototype, so a record fits on screen.
+// the walkthrough can mark and trace it. Any short value, however it nests, stays on one line, so
+// a record fits in a narrow column.
 
 import type { JsonPath } from './fhirpath.ts';
 
@@ -20,24 +20,45 @@ export interface JsonLine {
 
 const isPrim = (v: unknown) => v === null || typeof v !== 'object';
 
-export function jsonLines(resource: unknown): JsonLine[] {
+/**
+ * `nested`: a short value sits on one line however it nests (the walkthrough's narrow column).
+ * Without it, only lists of primitives and short flat objects do (the big picture).
+ */
+export function jsonLines(resource: unknown, opts: { nested?: boolean } = {}): JsonLine[] {
   const out: JsonLine[] = [];
   const val = (v: unknown, p: JsonPath): JsonPart => ({ kind: 'val', text: JSON.stringify(v), key: pathKey(p) });
-  const flat = (v: Record<string, unknown>) =>
-    Object.values(v).every(isPrim) && JSON.stringify(v).length <= 58;
+  const primList = (v: unknown) => Array.isArray(v) && v.every(isPrim);
+  const flat = (v: unknown) => !Array.isArray(v) && Object.values(v as object).every(isPrim);
+  /** Fits on one line. */
+  const short = (v: unknown) =>
+    primList(v) || (JSON.stringify(v).length <= 58 && (opts.nested || flat(v)));
+
+  /** A value on one line, every primitive still marked with its own path. */
+  const inline = (v: unknown, p: JsonPath): JsonPart[] => {
+    if (isPrim(v)) return [val(v, p)];
+    if (Array.isArray(v))
+      return [
+        { kind: 'punct', text: '[' },
+        ...v.flatMap((x, n): JsonPart[] => [...(n ? [{ kind: 'punct' as const, text: ', ' }] : []), ...inline(x, [...p, n])]),
+        { kind: 'punct', text: ']' },
+      ];
+    const ks = Object.keys(v as Record<string, unknown>);
+    return [
+      ...ks.flatMap((k, n): JsonPart[] => [
+        { kind: 'punct', text: n ? ', ' : '{ ' },
+        { kind: 'key', text: JSON.stringify(k) },
+        { kind: 'punct', text: ': ' },
+        ...inline((v as Record<string, unknown>)[k], [...p, k]),
+      ]),
+      { kind: 'punct', text: ' }' },
+    ];
+  };
 
   const block = (v: unknown, p: JsonPath, depth: number, key: JsonPart[], comma: string, blocks: string[]) => {
     const line = (parts: JsonPart[]) => out.push({ depth, parts, blocks });
     const c: JsonPart[] = comma ? [{ kind: 'punct', text: comma }] : [];
-    if (isPrim(v)) return line([...key, val(v, p), ...c]);
+    if (p.length && short(v)) return line([...key, ...inline(v, p), ...c]);
     if (Array.isArray(v)) {
-      if (v.every(isPrim)) {
-        const items = v.flatMap((x, n): JsonPart[] => [
-          ...(n ? [{ kind: 'punct' as const, text: ', ' }] : []),
-          val(x, [...p, n]),
-        ]);
-        return line([...key, { kind: 'punct', text: '[' }, ...items, { kind: 'punct', text: ']' }, ...c]);
-      }
       line([...key, { kind: 'punct', text: '[' }]);
       v.forEach((x, n) =>
         block(x, [...p, n], depth + 1, [], n < v.length - 1 ? ',' : '', [...blocks, pathKey([...p, n])]),
@@ -46,15 +67,6 @@ export function jsonLines(resource: unknown): JsonLine[] {
     }
     const o = v as Record<string, unknown>;
     const ks = Object.keys(o);
-    if (flat(o)) {
-      const inner = ks.flatMap((k, n): JsonPart[] => [
-        { kind: 'punct', text: n ? ', ' : '{ ' },
-        { kind: 'key', text: JSON.stringify(k) },
-        { kind: 'punct', text: ': ' },
-        val(o[k], [...p, k]),
-      ]);
-      return line([...key, ...inner, { kind: 'punct', text: ' }' }, ...c]);
-    }
     line([...key, { kind: 'punct', text: '{' }]);
     ks.forEach((k, n) =>
       block(
