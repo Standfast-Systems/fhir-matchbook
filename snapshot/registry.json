@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-28T14:07:33.674Z",
+ "generated": "2026-12-14T18:31:57.992Z",
  "registry": {
   "hl7.fhir.us.core": {
    "npm": "hl7.fhir.us.core",
@@ -2675,9 +2675,9 @@
    "country": "us",
    "withdrawn": false
   },
-  "hl7.fhir.nl.gf": {
-   "npm": "hl7.fhir.nl.gf",
-   "name": "Generic Functions for data exchange Implementation Guide",
+  "nl.generiekefuncties.fhir": {
+   "npm": "nl.generiekefuncties.fhir",
+   "name": "Generieke Functies - Care Service Directory",
    "category": "National Base",
    "country": "nl",
    "withdrawn": false
@@ -3087,6 +3087,97 @@
    "category": "Orders and Observations",
    "country": "uv",
    "withdrawn": false
+  },
+  "hl7.fhir.us.demographic-collect": {
+   "npm": "hl7.fhir.us.demographic-collect",
+   "name": "DEMo Demographic Data Collection",
+   "category": "Administration",
+   "country": "us",
+   "withdrawn": false
+  },
+  "hl7.fhir.uv.rwi-pharma": {
+   "npm": "hl7.fhir.uv.rwi-pharma",
+   "name": "Regulatory Workflows and Interactions - pharma",
+   "category": "Pharmaceutical",
+   "country": "uv",
+   "withdrawn": false
+  },
+  "br.gov.saude.rnds.fhir": {
+   "npm": "br.gov.saude.rnds.fhir",
+   "name": "RNDS IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.rira.fhir": {
+   "npm": "br.gov.saude.rira.fhir",
+   "name": "RIRA IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.ria.fhir": {
+   "npm": "br.gov.saude.ria.fhir",
+   "name": "RIA IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.rac.fhir": {
+   "npm": "br.gov.saude.rac.fhir",
+   "name": "RAC IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.sa.fhir": {
+   "npm": "br.gov.saude.sa.fhir",
+   "name": "SA IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.redfm.fhir": {
+   "npm": "br.gov.saude.redfm.fhir",
+   "name": "REDFM IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "br.gov.saude.rel.fhir": {
+   "npm": "br.gov.saude.rel.fhir",
+   "name": "REL IG",
+   "category": "National Base",
+   "country": "br",
+   "withdrawn": false
+  },
+  "fhir.onc.bhp": {
+   "npm": "fhir.onc.bhp",
+   "name": "US Behavioral Health Profiles",
+   "category": "Care Management",
+   "country": "us",
+   "withdrawn": false
+  },
+  "enigmaglobalhealth.fhir.mips": {
+   "npm": "enigmaglobalhealth.fhir.mips",
+   "name": "Maritime International Patient Summary (MIPS)",
+   "category": "Patient Summary",
+   "country": "uv",
+   "withdrawn": false
+  },
+  "hl7.fhir.uv.cg-incubator": {
+   "npm": "hl7.fhir.uv.cg-incubator",
+   "name": "Clinical Genomics Incubator Implementation Guide",
+   "category": "Diagnostics",
+   "country": "uv",
+   "withdrawn": false
+  },
+  "hl7.fhir.uv.molecular-definition-data-types": {
+   "npm": "hl7.fhir.uv.molecular-definition-data-types",
+   "name": "Molecular Definition Implementation Guide for Molecular Data Types",
+   "category": "Diagnostics",
+   "country": "uv",
+   "withdrawn": false
   }
  },
  "packages": {
@@ -3094,6 +3185,17 @@
    "name": "ans.fr.terminologies",
    "canonical": "https://interop.esante.gouv.fr/terminologies",
    "versions": [
+    {
+     "version": "1.15.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-02",
+     "status": "release",
+     "sequence": "release",
+     "path": "https://interop.esante.gouv.fr/terminologies/1.15.0",
+     "prerelease": false
+    },
     {
      "version": "1.14.0",
      "fhir": [
@@ -3315,7 +3417,7 @@
      "prerelease": true
     }
    ],
-   "current": "1.14.0",
+   "current": "1.15.0",
    "packageList": true,
    "inRegistry": true
   },
@@ -4959,36 +5061,27 @@
    "description": "The United States Core Data for Interoperability (USCDI) Plus Behavioral Health (BH) dataset (also referred to as USCDI+ BH) aims to enhance the exchange and interoperability of behavioral health information across healthcare systems in the United States. Building on the USCDI foundation, this dataset addresses the unique needs and challenges associated with behavioral health data. It is designed ",
    "canonical": "http://fhir.org/guides/astp/bhp",
    "history": "http://fhir.org/guides/astp/bhp/history.html",
-   "ciBuild": " http://build.fhir.org/guides/astp/bhp",
+   "ciBuild": null,
    "versions": [
     {
      "version": "0.1.0",
      "fhir": [
       "4.0.1"
      ],
-     "date": "2025-08-18",
-     "status": "release",
-     "sequence": "0.1.0",
-     "path": "http://fhir.org/guides/astp/bhp/0.1.0",
      "prerelease": false
     }
    ],
-   "current": "0.1.0",
-   "packageList": true,
+   "packageList": false,
    "inRegistry": true,
    "published": {
-    "packageList": true,
+    "packageList": false,
     "releases": [
      {
       "version": "0.1.0",
       "fhir": [
        "4.0.1"
       ],
-      "date": "2025-08-18",
-      "status": "release",
-      "sequence": "0.1.0",
-      "path": "http://fhir.org/guides/astp/bhp/0.1.0",
-      "current": true
+      "path": "http://fhir.org/guides/astp/bhp/0.1.0"
      }
     ]
    }
@@ -6500,6 +6593,17 @@
    "ciBuild": "http://build.fhir.org/ig/hl7au/au-fhir-base",
    "versions": [
     {
+     "version": "7.0.0-preview1",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-30",
+     "status": "preview",
+     "sequence": "R7",
+     "path": "http://hl7.org.au/fhir/7.0.0-preview1",
+     "prerelease": true
+    },
+    {
      "version": "7.0.0-ballot1",
      "fhir": [
       "4.0.1"
@@ -6829,6 +6933,16 @@
     "packageList": true,
     "releases": [
      {
+      "version": "7.0.0-preview1",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-30",
+      "status": "preview",
+      "sequence": "R7",
+      "path": "http://hl7.org.au/fhir/7.0.0-preview1"
+     },
+     {
       "version": "7.0.0-ballot1",
       "fhir": [
        "4.0.1"
@@ -7131,6 +7245,17 @@
    "ciBuild": "http://build.fhir.org/ig/hl7au/au-fhir-core",
    "versions": [
     {
+     "version": "3.0.0-preview1",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "preview",
+     "sequence": "R3",
+     "path": "http://hl7.org.au/fhir/core/3.0.0-preview1",
+     "prerelease": true
+    },
+    {
      "version": "3.0.0-ballot1",
      "fhir": [
       "4.0.1"
@@ -7314,6 +7439,16 @@
     "packageList": true,
     "releases": [
      {
+      "version": "3.0.0-preview1",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "preview",
+      "sequence": "R3",
+      "path": "http://hl7.org.au/fhir/core/3.0.0-preview1"
+     },
+     {
       "version": "3.0.0-ballot1",
       "fhir": [
        "4.0.1"
@@ -7486,6 +7621,17 @@
    "ciBuild": "http://build.fhir.org/ig/hl7-be/core",
    "versions": [
     {
+     "version": "2.3.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-11",
+     "status": "release",
+     "sequence": "Trial Use",
+     "path": "https://www.ehealth.fgov.be/standards/fhir/core/2.3.0",
+     "prerelease": false
+    },
+    {
      "version": "2.2.0",
      "fhir": [
       "4.0.1"
@@ -7552,12 +7698,23 @@
      "prerelease": true
     }
    ],
-   "current": "2.2.0",
+   "current": "2.3.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.3.0",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-11",
+      "status": "release",
+      "sequence": "Trial Use",
+      "path": "https://www.ehealth.fgov.be/standards/fhir/core/2.3.0",
+      "current": true
+     },
      {
       "version": "2.2.0",
       "fhir": [
@@ -7566,8 +7723,7 @@
       "date": "2026-08-19",
       "status": "release",
       "sequence": "Trial Use",
-      "path": "https://www.ehealth.fgov.be/standards/fhir/core/2.2.0",
-      "current": true
+      "path": "https://www.ehealth.fgov.be/standards/fhir/core/2.2.0"
      },
      {
       "version": "2.1.2",
@@ -7971,6 +8127,17 @@
    "ciBuild": "https://build.fhir.org/ig/Minsal-CL/eis",
    "versions": [
     {
+     "version": "1.0.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-03",
+     "status": "trial-use",
+     "sequence": "STU1",
+     "path": "https://interoperabilidad.minsal.cl/fhir/ig/eis/1.0.0",
+     "prerelease": false
+    },
+    {
      "version": "0.2.0",
      "fhir": [
       "4.0.1"
@@ -7993,7 +8160,7 @@
      "prerelease": true
     }
    ],
-   "current": "0.2.0",
+   "current": "1.0.0",
    "packageList": true,
    "inRegistry": true
   },
@@ -8101,6 +8268,17 @@
    "history": "http://hl7.dk/fhir/core/history.html",
    "ciBuild": "http://build.fhir.org/ig/hl7dk/dk-core",
    "versions": [
+    {
+     "version": "3.8.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-09",
+     "status": "release",
+     "sequence": "Release",
+     "path": "http://hl7.dk/fhir/core/3.8.0",
+     "prerelease": false
+    },
     {
      "version": "3.7.0",
      "fhir": [
@@ -8234,12 +8412,23 @@
      "prerelease": false
     }
    ],
-   "current": "3.7.0",
+   "current": "3.8.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.8.0",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-09",
+      "status": "release",
+      "sequence": "Release",
+      "path": "http://hl7.dk/fhir/core/3.8.0",
+      "current": true
+     },
      {
       "version": "3.7.0",
       "fhir": [
@@ -8248,8 +8437,7 @@
       "date": "2026-05-30",
       "status": "release",
       "sequence": "Release",
-      "path": "http://hl7.dk/fhir/core/3.7.0",
-      "current": true
+      "path": "http://hl7.dk/fhir/core/3.7.0"
      },
      {
       "version": "3.6.0",
@@ -9119,6 +9307,17 @@
    "canonical": "https://hl7.fr/ig/fhir/core",
    "versions": [
     {
+     "version": "3.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-09",
+     "status": "ballot",
+     "sequence": "final-text",
+     "path": "https://hl7.fr/ig/fhir/core/3.0.0-ballot",
+     "prerelease": true
+    },
+    {
      "version": "2.2.0",
      "fhir": [
       "4.0.1"
@@ -9269,6 +9468,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot2",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-07",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://www.hl7korea.or.kr/fhir/krcore/2026Oct2nd"
+     },
      {
       "version": "3.0.0-ballot",
       "fhir": [
@@ -10342,6 +10551,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/carin-rtpbc",
    "versions": [
     {
+     "version": "2.0.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-02",
+     "status": "trial-use",
+     "sequence": "STU 2",
+     "path": "http://hl7.org/fhir/us/carin-rtpbc/2.0.0",
+     "prerelease": false
+    },
+    {
      "version": "2.0.0-ballot",
      "fhir": [
       "4.0.1"
@@ -10375,12 +10595,23 @@
      "prerelease": true
     }
    ],
-   "current": "1.0.0",
+   "current": "2.0.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.0.0",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-02",
+      "status": "trial-use",
+      "sequence": "STU 2",
+      "path": "http://hl7.org/fhir/us/carin-rtpbc/2.0.0",
+      "current": true
+     },
      {
       "version": "2.0.0-ballot",
       "fhir": [
@@ -10399,8 +10630,7 @@
       "date": "2020-08-25",
       "status": "trial-use",
       "sequence": "STU 1",
-      "path": "http://hl7.org/fhir/us/carin-rtpbc/STU1",
-      "current": true
+      "path": "http://hl7.org/fhir/us/carin-rtpbc/STU1"
      },
      {
       "version": "0.1.0",
@@ -10956,6 +11186,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/US-Core",
    "versions": [
     {
+     "version": "10.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-27",
+     "status": "ballot",
+     "sequence": "STU10",
+     "path": "http://hl7.org/fhir/us/core/10.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "9.0.0",
      "fhir": [
       "4.0.1"
@@ -11248,6 +11489,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "10.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-27",
+      "status": "ballot",
+      "sequence": "STU10",
+      "path": "http://hl7.org/fhir/us/core/10.0.0-202701-ballot"
+     },
      {
       "version": "9.0.0",
       "fhir": [
@@ -13274,6 +13525,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/davinci-pdex-formulary",
    "versions": [
     {
+     "version": "3.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "ballot",
+     "sequence": "STU 3",
+     "path": "http://hl7.org/fhir/us/davinci-drug-formulary/3.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "2.1.0",
      "fhir": [
       "4.0.1"
@@ -13368,6 +13630,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/us/davinci-drug-formulary/3.0.0-202701-ballot"
+     },
      {
       "version": "2.1.0",
       "fhir": [
@@ -14111,12 +14383,23 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/davinci-pct",
    "versions": [
     {
+     "version": "2.0.2",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-02",
+     "status": "trial-use",
+     "sequence": "STU 2",
+     "path": "http://hl7.org/fhir/us/davinci-pct/2.0.2",
+     "prerelease": false
+    },
+    {
      "version": "2.0.1",
      "fhir": [
       "4.0.1"
      ],
      "date": "2026-03-20",
-     "status": "trial-use",
+     "status": "corrected",
      "sequence": "STU 2",
      "path": "http://hl7.org/fhir/us/davinci-pct/STU2.0.1",
      "prerelease": false
@@ -14177,22 +14460,32 @@
      "prerelease": true
     }
    ],
-   "current": "2.0.1",
+   "current": "2.0.2",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
      {
+      "version": "2.0.2",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-02",
+      "status": "trial-use",
+      "sequence": "STU 2",
+      "path": "http://hl7.org/fhir/us/davinci-pct/2.0.2",
+      "current": true
+     },
+     {
       "version": "2.0.1",
       "fhir": [
        "4.0.1"
       ],
       "date": "2026-03-20",
-      "status": "trial-use",
+      "status": "corrected",
       "sequence": "STU 2",
-      "path": "http://hl7.org/fhir/us/davinci-pct/STU2.0.1",
-      "current": true
+      "path": "http://hl7.org/fhir/us/davinci-pct/STU2.0.1"
      },
      {
       "version": "2.0.0",
@@ -14422,6 +14715,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/davinci-pdex-plan-net",
    "versions": [
     {
+     "version": "2.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "ballot",
+     "sequence": "STU 2",
+     "path": "http://hl7.org/fhir/us/davinci-pdex-plan-net/2.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "1.2.0",
      "fhir": [
       "4.0.1"
@@ -14472,6 +14776,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "ballot",
+      "sequence": "STU 2",
+      "path": "http://hl7.org/fhir/us/davinci-pdex-plan-net/2.0.0-202701-ballot"
+     },
      {
       "version": "1.2.0",
       "fhir": [
@@ -17184,6 +17498,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/fhir-us-ndh",
    "versions": [
     {
+     "version": "2.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-18",
+     "status": "ballot",
+     "sequence": "STU2",
+     "path": "http://hl7.org/fhir/us/ndh/2.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "1.0.0",
      "fhir": [
       "4.0.1"
@@ -17212,6 +17537,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-18",
+      "status": "ballot",
+      "sequence": "STU2",
+      "path": "http://hl7.org/fhir/us/ndh/2.0.0-202701-ballot"
+     },
      {
       "version": "1.0.0",
       "fhir": [
@@ -20618,8 +20953,19 @@
    "description": "Healthcare systems increasingly use artificial intelligence to process patient data. This IG defines a standard way to communicate when and how AI was involved to downstream users. This track enables participants to implement transparent labeling and documentation of AI usage in healthcare data exchanges, ensuring clinicians and patients can make informed decisions about AI-influenced information",
    "canonical": "http://hl7.org/fhir/uv/aitransparency",
    "history": "http://hl7.org/fhir/uv/aitransparency/history.html",
-   "ciBuild": "http://build.fhir.org/ig/HL7/aitransparency-ig/branches/main/index.html",
+   "ciBuild": "http://build.fhir.org/ig/HL7/aitransparency-ig",
    "versions": [
+    {
+     "version": "1.0.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "trial-use",
+     "sequence": "STU1",
+     "path": "http://hl7.org/fhir/uv/aitransparency/1.0.0",
+     "prerelease": false
+    },
     {
      "version": "1.0.0-ballot",
      "fhir": [
@@ -20632,11 +20978,23 @@
      "prerelease": true
     }
    ],
+   "current": "1.0.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "1.0.0",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "trial-use",
+      "sequence": "STU1",
+      "path": "http://hl7.org/fhir/uv/aitransparency/1.0.0",
+      "current": true
+     },
      {
       "version": "1.0.0-ballot",
       "fhir": [
@@ -21255,6 +21613,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/cds-hooks-library",
    "versions": [
     {
+     "version": "2.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "ballot",
+     "sequence": "R2 Normative",
+     "path": "http://cds-hooks.hl7.org/hooks/2.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "1.0.1",
      "fhir": [
       "4.0.1"
@@ -21272,6 +21641,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "ballot",
+      "sequence": "R2 Normative",
+      "path": "http://cds-hooks.hl7.org/hooks/2.0.0-202701-ballot"
+     },
      {
       "version": "1.0.1",
       "fhir": [
@@ -21449,6 +21828,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/cqf-recommendations",
    "versions": [
     {
+     "version": "3.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-21",
+     "status": "ballot",
+     "sequence": "STU 3",
+     "path": "http://hl7.org/fhir/uv/cpg/3.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "2.0.0",
      "fhir": [
       "4.0.1"
@@ -21499,6 +21889,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-21",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/uv/cpg/3.0.0-202701-ballot"
+     },
      {
       "version": "2.0.0",
       "fhir": [
@@ -21697,6 +22097,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/fhir-cqm",
    "versions": [
     {
+     "version": "3.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-30",
+     "status": "ballot",
+     "sequence": "STU 3",
+     "path": "http://hl7.org/fhir/uv/cqm/3.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "2.0.0",
      "fhir": [
       "4.0.1"
@@ -21747,6 +22158,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-30",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/uv/cqm/3.0.0-202701-ballot"
+     },
      {
       "version": "2.0.0",
       "fhir": [
@@ -21799,6 +22220,17 @@
    "history": "http://hl7.org/fhir/uv/crmi/history.html",
    "ciBuild": "http://build.fhir.org/ig/HL7/crmi-ig",
    "versions": [
+    {
+     "version": "3.0.0-ballot",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-30",
+     "status": "ballot",
+     "sequence": "STU 3",
+     "path": "http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot",
+     "prerelease": true
+    },
     {
      "version": "2.0.0",
      "fhir": [
@@ -21872,6 +22304,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-30",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot"
+     },
      {
       "version": "2.0.0",
       "fhir": [
@@ -22188,6 +22630,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/emedicinal-product-info",
    "versions": [
     {
+     "version": "2.0.0-ballot",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-11-20",
+     "status": "ballot",
+     "sequence": "STU 2",
+     "path": "http://hl7.org/fhir/uv/emedicinal-product-info/2.0.0-202701-ballot",
+     "prerelease": true
+    },
+    {
      "version": "1.0.0",
      "fhir": [
       "5.0.0"
@@ -22205,6 +22658,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "2.0.0-ballot",
+      "fhir": [
+       "5.0.0"
+      ],
+      "date": "2026-11-20",
+      "status": "ballot",
+      "sequence": "STU 2",
+      "path": "http://hl7.org/fhir/uv/emedicinal-product-info/2.0.0-202701-ballot"
+     },
      {
       "version": "1.0.0",
       "fhir": [
@@ -22238,12 +22701,23 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/fhir-extensions",
    "versions": [
     {
+     "version": "5.4.1",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-11-27",
+     "status": "trial-use",
+     "sequence": "Release 5.4",
+     "path": "http://hl7.org/fhir/extensions/5.4.1",
+     "prerelease": false
+    },
+    {
      "version": "5.4.0",
      "fhir": [
       "5.0.0"
      ],
      "date": "2026-10-28",
-     "status": "trial-use",
+     "status": "corrected",
      "sequence": "Release 5.4",
      "path": "http://hl7.org/fhir/extensions/5.4.0",
      "prerelease": false
@@ -22362,22 +22836,32 @@
      "prerelease": true
     }
    ],
-   "current": "5.4.0",
+   "current": "5.4.1",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
      {
+      "version": "5.4.1",
+      "fhir": [
+       "5.0.0"
+      ],
+      "date": "2026-11-27",
+      "status": "trial-use",
+      "sequence": "Release 5.4",
+      "path": "http://hl7.org/fhir/extensions/5.4.1",
+      "current": true
+     },
+     {
       "version": "5.4.0",
       "fhir": [
        "5.0.0"
       ],
       "date": "2026-10-28",
-      "status": "trial-use",
+      "status": "corrected",
       "sequence": "Release 5.4",
-      "path": "http://hl7.org/fhir/extensions/5.4.0",
-      "current": true
+      "path": "http://hl7.org/fhir/extensions/5.4.0"
      },
      {
       "version": "5.3.0",
@@ -22487,12 +22971,23 @@
    "canonical": "http://hl7.org/fhir/extensions",
    "versions": [
     {
+     "version": "5.4.1",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-27",
+     "status": "trial-use",
+     "sequence": "Release 5.4",
+     "path": "http://hl7.org/fhir/extensions/5.4.1",
+     "prerelease": false
+    },
+    {
      "version": "5.4.0",
      "fhir": [
       "4.0.1"
      ],
      "date": "2026-10-28",
-     "status": "trial-use",
+     "status": "corrected",
      "sequence": "Release 5.4",
      "path": "http://hl7.org/fhir/extensions/5.4.0",
      "prerelease": false
@@ -22629,7 +23124,7 @@
      "prerelease": true
     }
    ],
-   "current": "5.4.0",
+   "current": "5.4.1",
    "packageList": true,
    "inRegistry": true
   },
@@ -22638,12 +23133,23 @@
    "canonical": "http://hl7.org/fhir/extensions",
    "versions": [
     {
+     "version": "5.4.1",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-11-27",
+     "status": "trial-use",
+     "sequence": "Release 5.4",
+     "path": "http://hl7.org/fhir/extensions/5.4.1",
+     "prerelease": false
+    },
+    {
      "version": "5.4.0",
      "fhir": [
       "5.0.0"
      ],
      "date": "2026-10-28",
-     "status": "trial-use",
+     "status": "corrected",
      "sequence": "Release 5.4",
      "path": "http://hl7.org/fhir/extensions/5.4.0",
      "prerelease": false
@@ -22780,7 +23286,7 @@
      "prerelease": true
     }
    ],
-   "current": "5.4.0",
+   "current": "5.4.1",
    "packageList": true,
    "inRegistry": true
   },
@@ -22831,6 +23337,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/fhir-udap-security-ig",
    "versions": [
     {
+     "version": "3.0.0",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "trial-use",
+     "sequence": "STU 3",
+     "path": "http://hl7.org/fhir/uv/fast-security/3.0.0",
+     "prerelease": false
+    },
+    {
      "version": "3.0.0-ballot",
      "fhir": [
       "4.0.1"
@@ -22842,11 +23359,23 @@
      "prerelease": true
     }
    ],
+   "current": "3.0.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "trial-use",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/uv/fast-security/3.0.0",
+      "current": true
+     },
      {
       "version": "3.0.0-ballot",
       "fhir": [
@@ -22865,8 +23394,7 @@
       "date": "2025-12-09",
       "status": "trial-use",
       "sequence": "STU 2",
-      "path": "http://hl7.org/fhir/us/udap-security/STU2",
-      "current": true
+      "path": "http://hl7.org/fhir/us/udap-security/STU2"
      },
      {
       "version": "2.0.0-ballot",
@@ -24475,6 +25003,17 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/phd",
    "versions": [
     {
+     "version": "2.0.1",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-11-11",
+     "status": "trial-use",
+     "sequence": "STU 2",
+     "path": "http://hl7.org/fhir/uv/phd/2.0.1",
+     "prerelease": false
+    },
+    {
      "version": "2.0.0",
      "fhir": [
       "4.0.1"
@@ -24563,12 +25102,33 @@
      "prerelease": true
     }
    ],
-   "current": "2.0.0",
+   "current": "2.0.1",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.0.0-ballot",
+      "fhir": [
+       "6.0.0"
+      ],
+      "date": "2026-11-30",
+      "status": "ballot",
+      "sequence": "STU 3",
+      "path": "http://hl7.org/fhir/uv/phd/3.0.0-202701-ballot"
+     },
+     {
+      "version": "2.0.1",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-11-11",
+      "status": "trial-use",
+      "sequence": "STU 2",
+      "path": "http://hl7.org/fhir/uv/phd/2.0.1",
+      "current": true
+     },
      {
       "version": "2.0.0",
       "fhir": [
@@ -24577,8 +25137,7 @@
       "date": "2026-04-01",
       "status": "trial-use",
       "sequence": "STU 2",
-      "path": "http://hl7.org/fhir/uv/phd/STU2",
-      "current": true
+      "path": "http://hl7.org/fhir/uv/phd/STU2"
      },
      {
       "version": "2.0.0-ballot2",
@@ -26208,6 +26767,17 @@
    "ciBuild": "http://build.fhir.org/ig/FHIR/fhir-tools-ig",
    "versions": [
     {
+     "version": "1.3.1",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-12-01",
+     "status": "informative",
+     "sequence": "Release",
+     "path": "http://hl7.org/fhir/tools/1.3.1",
+     "prerelease": false
+    },
+    {
      "version": "1.3.0",
      "fhir": [
       "5.0.0"
@@ -26395,12 +26965,23 @@
      "prerelease": false
     }
    ],
-   "current": "1.3.0",
+   "current": "1.3.1",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "1.3.1",
+      "fhir": [
+       "5.0.0"
+      ],
+      "date": "2026-12-01",
+      "status": "informative",
+      "sequence": "Release",
+      "path": "http://hl7.org/fhir/tools/1.3.1",
+      "current": true
+     },
      {
       "version": "1.3.0",
       "fhir": [
@@ -26409,8 +26990,7 @@
       "date": "2026-10-06",
       "status": "informative",
       "sequence": "Release",
-      "path": "http://hl7.org/fhir/tools/1.3.0",
-      "current": true
+      "path": "http://hl7.org/fhir/tools/1.3.0"
      },
      {
       "version": "1.2.0",
@@ -26580,6 +27160,17 @@
    "canonical": "http://hl7.org/fhir/tools",
    "versions": [
     {
+     "version": "1.3.1",
+     "fhir": [
+      "4.0.1"
+     ],
+     "date": "2026-12-01",
+     "status": "informative",
+     "sequence": "Release",
+     "path": "http://hl7.org/fhir/tools/1.3.1",
+     "prerelease": false
+    },
+    {
      "version": "1.3.0",
      "fhir": [
       "4.0.1"
@@ -26767,7 +27358,7 @@
      "prerelease": false
     }
    ],
-   "current": "1.3.0",
+   "current": "1.3.1",
    "packageList": true,
    "inRegistry": true
   },
@@ -26779,6 +27370,28 @@
    "history": "http://hl7.org/fhir/uv/tx-ecosystem/history.html",
    "ciBuild": "http://build.fhir.org/ig/HL7/fhir-tx-ecosystem-ig",
    "versions": [
+    {
+     "version": "1.12.0",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-12-04",
+     "status": "informative",
+     "sequence": "Releases",
+     "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.12.0",
+     "prerelease": false
+    },
+    {
+     "version": "1.11.0",
+     "fhir": [
+      "5.0.0"
+     ],
+     "date": "2026-11-06",
+     "status": "informative",
+     "sequence": "Releases",
+     "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.11.0",
+     "prerelease": false
+    },
     {
      "version": "1.10.0",
      "fhir": [
@@ -26817,7 +27430,7 @@
      "fhir": [
       "5.0.0"
      ],
-     "date": "2026-07-28",
+     "date": "2026-09-04",
      "status": "informative",
      "sequence": "Releases",
      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.3",
@@ -26919,12 +27532,33 @@
      "prerelease": false
     }
    ],
-   "current": "1.10.0",
+   "current": "1.12.0",
    "packageList": true,
    "inRegistry": true,
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "1.12.0",
+      "fhir": [
+       "5.0.0"
+      ],
+      "date": "2026-12-04",
+      "status": "informative",
+      "sequence": "Releases",
+      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.12.0",
+      "current": true
+     },
+     {
+      "version": "1.11.0",
+      "fhir": [
+       "5.0.0"
+      ],
+      "date": "2026-11-06",
+      "status": "informative",
+      "sequence": "Releases",
+      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.11.0"
+     },
      {
       "version": "1.10.0",
       "fhir": [
@@ -26933,8 +27567,7 @@
       "date": "2026-10-25",
       "status": "informative",
       "sequence": "Releases",
-      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.10.0",
-      "current": true
+      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.10.0"
      },
      {
       "version": "1.9.6",
@@ -26957,14 +27590,14 @@
       "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.5"
      },
      {
-      "version": "1.9.3",
+      "version": "1.9.4",
       "fhir": [
        "5.0.0"
       ],
       "date": "2026-09-26",
       "status": "informative",
       "sequence": "Releases",
-      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.3"
+      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.4"
      },
      {
       "version": "1.9.3",
@@ -26972,16 +27605,6 @@
        "5.0.0"
       ],
       "date": "2026-09-04",
-      "status": "informative",
-      "sequence": "Releases",
-      "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.3"
-     },
-     {
-      "version": "1.9.3",
-      "fhir": [
-       "5.0.0"
-      ],
-      "date": "2026-07-28",
       "status": "informative",
       "sequence": "Releases",
       "path": "http://hl7.org/fhir/uv/tx-ecosystem/1.9.3"
@@ -27437,12 +28060,12 @@
    "ciBuild": "http://build.fhir.org/ig/HL7/FHIRPath",
    "versions": [
     {
-     "version": "3.0.0",
+     "version": "3.1.0-ballot",
      "fhir": [
       "4.0.1"
      ],
-     "path": "http://hl7.org/fhirpath/STU3",
-     "prerelease": false
+     "path": "http://hl7.org/fhirpath/3.1.0-202701-ballot",
+     "prerelease": true
     }
    ],
    "packageList": false,
@@ -27450,6 +28073,16 @@
    "published": {
     "packageList": true,
     "releases": [
+     {
+      "version": "3.1.0-ballot",
+      "fhir": [
+       "4.0.1"
+      ],
+      "date": "2026-12-01",
+      "status": "ballot",
+      "sequence": "R3",
+      "path": "http://hl7.org/fhirpath/3.1.0-202701-ballot"
+     },
      {
       "version": "3.0.0",
       "fhir": [
@@ -35582,9 +36215,9 @@
     }
    ]
   },
-  "hl7.fhir.be.core@2.2.0": {
+  "hl7.fhir.be.core@2.3.0": {
    "name": "hl7.fhir.be.core",
-   "version": "2.2.0",
+   "version": "2.3.0",
    "canonical": "https://www.ehealth.fgov.be/standards/fhir/core",
    "fhirVersions": [
     "4.0.1"
@@ -35599,13 +36232,13 @@
     {
      "key": "hl7.terminology.r4",
      "name": "hl7.terminology.r4",
-     "version": "7.3.0",
+     "version": "7.5.0",
      "alias": false
     },
     {
      "key": "hl7.fhir.uv.extensions.r4",
      "name": "hl7.fhir.uv.extensions.r4",
-     "version": "5.3.0",
+     "version": "5.4.1",
      "alias": false
     }
    ]
@@ -35792,9 +36425,9 @@
     }
    ]
   },
-  "hl7.fhir.dk.core@3.7.0": {
+  "hl7.fhir.dk.core@3.8.0": {
    "name": "hl7.fhir.dk.core",
-   "version": "3.7.0",
+   "version": "3.8.0",
    "canonical": "http://hl7.dk/fhir/core",
    "fhirVersions": [
     "4.0.1"
@@ -35809,7 +36442,7 @@
     {
      "key": "hl7.terminology.r4",
      "name": "hl7.terminology.r4",
-     "version": "7.1.0",
+     "version": "7.5.0",
      "alias": false
     },
     {
@@ -35821,13 +36454,13 @@
     {
      "key": "hl7.fhir.uv.extensions.r4",
      "name": "hl7.fhir.uv.extensions.r4",
-     "version": "5.3.0",
+     "version": "5.4.0",
      "alias": false
     },
     {
      "key": "hl7.fhir.uv.phd",
      "name": "hl7.fhir.uv.phd",
-     "version": "2.0.0",
+     "version": "2.0.1",
      "alias": false
     },
     {
@@ -35839,7 +36472,7 @@
     {
      "key": "ihe.iti.mhd",
      "name": "ihe.iti.mhd",
-     "version": "4.2.3",
+     "version": "4.2.5",
      "alias": false
     }
    ]
@@ -36518,9 +37151,9 @@
     }
    ]
   },
-  "hl7.fhir.us.carin-rtpbc@1.0.0": {
+  "hl7.fhir.us.carin-rtpbc@2.0.0": {
    "name": "hl7.fhir.us.carin-rtpbc",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "canonical": "http://hl7.org/fhir/us/carin-rtpbc",
    "fhirVersions": [
     "4.0.1"
@@ -36533,9 +37166,21 @@
      "alias": false
     },
     {
+     "key": "hl7.terminology.r4",
+     "name": "hl7.terminology.r4",
+     "version": "7.5.0",
+     "alias": false
+    },
+    {
      "key": "hl7.fhir.us.core",
      "name": "hl7.fhir.us.core",
-     "version": "3.1.0",
+     "version": "9.0.0",
+     "alias": false
+    },
+    {
+     "key": "hl7.fhir.uv.extensions.r4",
+     "name": "hl7.fhir.uv.extensions.r4",
+     "version": "5.4.0",
      "alias": false
     }
    ]
@@ -38822,9 +39467,9 @@
     }
    ]
   },
-  "hl7.fhir.us.davinci-pct@2.0.1": {
+  "hl7.fhir.us.davinci-pct@2.0.2": {
    "name": "hl7.fhir.us.davinci-pct",
-   "version": "2.0.1",
+   "version": "2.0.2",
    "canonical": "http://hl7.org/fhir/us/davinci-pct",
    "fhirVersions": [
     "4.0.1"
@@ -38839,7 +39484,7 @@
     {
      "key": "hl7.fhir.uv.extensions.r4",
      "name": "hl7.fhir.uv.extensions.r4",
-     "version": "5.2.0",
+     "version": "5.4.1",
      "alias": false
     },
     {
@@ -38861,6 +39506,12 @@
      "alias": false
     },
     {
+     "key": "hl7.fhir.uv.xver-r5.r4",
+     "name": "hl7.fhir.uv.xver-r5.r4",
+     "version": "0.1.0",
+     "alias": false
+    },
+    {
      "key": "hl7.fhir.us.davinci-hrex",
      "name": "hl7.fhir.us.davinci-hrex",
      "version": "1.1.0",
@@ -38869,7 +39520,7 @@
     {
      "key": "hl7.terminology.r4",
      "name": "hl7.terminology.r4",
-     "version": "6.5.0",
+     "version": "7.1.0",
      "alias": false
     },
     {
@@ -42330,6 +42981,40 @@
     }
    ]
   },
+  "hl7.fhir.uv.aitransparency@1.0.0": {
+   "name": "hl7.fhir.uv.aitransparency",
+   "version": "1.0.0",
+   "canonical": "http://hl7.org/fhir/uv/aitransparency",
+   "fhirVersions": [
+    "4.0.1"
+   ],
+   "dependencies": [
+    {
+     "key": "hl7.fhir.r4.core",
+     "name": "hl7.fhir.r4.core",
+     "version": "4.0.1",
+     "alias": false
+    },
+    {
+     "key": "hl7.terminology.r4",
+     "name": "hl7.terminology.r4",
+     "version": "7.5.0",
+     "alias": false
+    },
+    {
+     "key": "hl7.fhir.uv.extensions.r4",
+     "name": "hl7.fhir.uv.extensions.r4",
+     "version": "5.4.1",
+     "alias": false
+    },
+    {
+     "key": "hl7.fhir.uv.security-label-ds4p",
+     "name": "hl7.fhir.uv.security-label-ds4p",
+     "version": "1.0.0",
+     "alias": false
+    }
+   ]
+  },
   "hl7.fhir.uv.bulkdata@1.0.0": {
    "name": "hl7.fhir.uv.bulkdata",
    "version": "1.0.0",
@@ -42950,6 +43635,28 @@
     }
    ]
   },
+  "hl7.fhir.uv.extensions.r4@5.4.1": {
+   "name": "hl7.fhir.uv.extensions.r4",
+   "version": "5.4.1",
+   "canonical": "http://hl7.org/fhir/extensions",
+   "fhirVersions": [
+    "4.0.1"
+   ],
+   "dependencies": [
+    {
+     "key": "hl7.fhir.r4.core",
+     "name": "hl7.fhir.r4.core",
+     "version": "4.0.1",
+     "alias": false
+    },
+    {
+     "key": "hl7.terminology.r4",
+     "name": "hl7.terminology.r4",
+     "version": "7.5.0",
+     "alias": false
+    }
+   ]
+  },
   "hl7.fhir.uv.extensions.r5@1.0.0": {
    "name": "hl7.fhir.uv.extensions.r5",
    "version": "1.0.0",
@@ -43074,6 +43781,34 @@
      "key": "hl7.terminology.r5",
      "name": "hl7.terminology.r5",
      "version": "5.3.0",
+     "alias": false
+    }
+   ]
+  },
+  "hl7.fhir.uv.fast-security@3.0.0": {
+   "name": "hl7.fhir.uv.fast-security",
+   "version": "3.0.0",
+   "canonical": "http://hl7.org/fhir/uv/fast-security",
+   "fhirVersions": [
+    "4.0.1"
+   ],
+   "dependencies": [
+    {
+     "key": "hl7.fhir.r4.core",
+     "name": "hl7.fhir.r4.core",
+     "version": "4.0.1",
+     "alias": false
+    },
+    {
+     "key": "hl7.terminology.r4",
+     "name": "hl7.terminology.r4",
+     "version": "7.5.0",
+     "alias": false
+    },
+    {
+     "key": "hl7.fhir.uv.extensions.r4",
+     "name": "hl7.fhir.uv.extensions.r4",
+     "version": "5.4.1",
      "alias": false
     }
    ]
@@ -43500,9 +44235,9 @@
     }
    ]
   },
-  "hl7.fhir.uv.phd@2.0.0": {
+  "hl7.fhir.uv.phd@2.0.1": {
    "name": "hl7.fhir.uv.phd",
-   "version": "2.0.0",
+   "version": "2.0.1",
    "canonical": "http://hl7.org/fhir/uv/phd",
    "fhirVersions": [
     "4.0.1"
@@ -43517,13 +44252,13 @@
     {
      "key": "hl7.terminology.r4",
      "name": "hl7.terminology.r4",
-     "version": "7.1.0",
+     "version": "7.5.0",
      "alias": false
     },
     {
      "key": "hl7.fhir.uv.extensions.r4",
      "name": "hl7.fhir.uv.extensions.r4",
-     "version": "5.2.0",
+     "version": "5.4.0",
      "alias": false
     },
     {
@@ -44028,9 +44763,9 @@
     }
    ]
   },
-  "hl7.fhir.uv.tools.r4@1.3.0": {
+  "hl7.fhir.uv.tools.r4@1.3.1": {
    "name": "hl7.fhir.uv.tools.r4",
-   "version": "1.3.0",
+   "version": "1.3.1",
    "canonical": "http://hl7.org/fhir/tools",
    "fhirVersions": [
     "4.0.1"
@@ -44045,13 +44780,13 @@
     {
      "key": "hl7.terminology.r4",
      "name": "hl7.terminology.r4",
-     "version": "7.4.0",
+     "version": "7.5.0",
      "alias": false
     },
     {
      "key": "hl7.fhir.uv.extensions.r4",
      "name": "hl7.fhir.uv.extensions.r4",
-     "version": "5.3.0",
+     "version": "5.4.1",
      "alias": false
     }
    ]
